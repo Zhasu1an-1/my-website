@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Мұхамметжан Тынышбаев — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+  .container{width:100%;max-width:1100px;backdrop-filter: blur(6px) saturate(110%);}  
+  header{display:flex;align-items:center;gap:18px;margin-bottom:22px;}
+  .avatar{width:84px;height:84px;border-radius:12px;background: linear-gradient(135deg,#ffeccf,#f5e6d9);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);border:1px solid rgba(122,77,23,0.08);font-weight:800;color:var(--accent-dark);font-size:28px;}
+  h1{margin:0;font-size:24px;font-weight:700;letter-spacing:0.2px}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  .timeline{margin-top:20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .years{width:260px;min-width:220px;background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(122,77,23,0.06);height:fit-content}
+  .year-btn{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:10px;border-radius:10px;background:transparent;border:1px solid transparent;cursor:pointer;transition: transform .18s ease, box-shadow .18s ease, background .18s;font-weight:600;color:var(--accent-dark)}
+  .year-btn:hover{transform:translateX(6px)}
+  .year-btn.active{background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));box-shadow: 0 8px 20px rgba(122,77,23,0.07);border-color: rgba(122,77,23,0.08)}
+
+  .panel{flex:1;min-width:300px;background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(122,77,23,0.06)}
+  .period-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);color:#3b2f24;line-height:1.55;transition: transform .3s, opacity .3s}
+
+  .quiz{margin-top:18px;display:grid;gap:12px}
+  .qcard{background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);box-shadow: 0 6px 18px rgba(11,8,6,0.06)}
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;background:transparent;font-weight:500}
+  .opt:hover{transform:translateX(6px)}
+  .opt .dot{min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85))}
+  .opt.correct{background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));border-color: rgba(24,120,64,0.12)}
+  .opt.wrong{background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));border-color: rgba(180,30,30,0.08);opacity:0.95}
+  .feedback{margin-top:8px;font-size:13px;height:18px;transition:opacity .14s}
+
+  .meta{margin-top:18px;color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+  @media(max-width:880px){.timeline{flex-direction:column}.years{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="avatar">МТ</div>
+  <div>
+    <h1>Мұхамметжан Тынышбаев — Тұлға беті</h1>
+    <p class="lead">Өмір кезеңдері, қысқаша тарихи мәлімет және әр кезеңге тест.</p>
+  </div>
+</header>
+<section class="timeline">
+  <aside class="years" id="yearsList"></aside>
+  <main class="panel" id="panel">
+    <div class="period-title">
+      <h2 id="periodTitle">Кезең таңдаңыз</h2>
+      <div id="periodRange" style="color:var(--muted);font-size:13px">1879 — 1937</div>
+    </div>
+    <div id="periodDesc" class="period-desc">Сол жақтан кезең таңдаңыз.</div>
+    <div id="quizArea" class="quiz"></div>
+    <div class="meta">
+      <div>Дерек көзі: тарихи жалпы сипаттама</div>
+      <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+    </div>
+  </main>
+</section>
+</div>
+
+<script>
+const periods=[
+{
+ id:1,range:"1879–1890",
+ title:"Балалық шағы және алғашқы білім алуы (1879–1890)",
+ text:"Мұхамметжан Тынышбаев 1879 жылы Жетісу өңірінде дүниеге келді. Оның балалық шағы қазақтың дәстүрлі ауылдық өмір салты аясында өтті. Жас Мұхамметжан ерте жастан білімге құштар болып, әкесі мен ауыл молдаларынан алғашқы сауатын ашты. Ол айналасындағы тарихи оқиғаларға, ел ішіндегі мәселелерге зер сала отырып өсті. Жасынан байқалған зеректігі мен жауапкершілігі кейін оның инженер, мемлекет қайраткері ретінде қалыптасуына негіз болды. Бұл кезеңде ол ұлттық болмысты, жергілікті дәстүр мен мәдениетті терең сезініп, болашақта елге қызмет етудің басты құндылық екенін түсінді.",
+ questions:[
+  {q:"Тынышбаев қай жылы туған?",options:["1879","1890","1885","1901"],a:"1879"},
+  {q:"Балалық шағы қай өңірде өтті?",options:["Жетісуда","Арқада","Бөкей ордасында","Сыр бойында"],a:"Жетісуда"},
+  {q:"Жас кезінен нені жақсы көрді?",options:["Білім мен зерделеуді","Тек аңшылықты","Кеме айдауды","Әншілік өнерін"],a:"Білім мен зерделеуді"}
+ ]
+},
+{
+ id:2,range:"1890–1900",
+ title:"Оқу жолының қалыптасуы (1890–1900)",
+ text:"Бұл жылдары Мұхамметжан Тынышбаев ресми білім алуға ден қойып, Жетісудағы орыс-қазақ мектептерінде оқи бастады. Ол математика, жаратылыстану, география секілді пәндерге ерекше қызығушылық танытты. Әсіресе инженерлік іс пен техникалық ғылымдарға деген ықыласы артып, болашақ мамандығын айқын түсіне бастады. Оның оқу барысындағы табандылығы мен үздік үлгерімі ұстаздарының назарын аударды. Осы кезең Тынышбаевтың ғылыми көзқарасының, логикалық ойлау қабілетінің және инженерлік бағытқа деген нақты қызығушылығының қалыптасуына жол ашты.",
+ questions:[
+  {q:"Тынышбаев қандай пәндерге қызықты?",options:["Математика мен жаратылыстану","Тек биология","Тек тарих","Музыка"],a:"Математика мен жаратылыстану"},
+  {q:"Қай мектептерде оқыды?",options:["Орыс-қазақ мектептерінде","Гимнастика мектебінде","Әскери училищеде","Актерлік студияда"],a:"Орыс-қазақ мектептерінде"},
+  {q:"Ол қандай салаға қызығушылық арттырды?",options:["Инженерлікке","Театрға","Спортқа","Сурет салуға"],a:"Инженерлікке"}
+ ]
+},
+{
+ id:3,range:"1900–1906",
+ title:"Инженерлік білім және алғашқы қызметтері (1900–1906)",
+ text:"1900 жылдан бастап Мұхамметжан Тынышбаев Санкт-Петербургтегі Императорлық жол қатынастары институтында білім алды. Бұл оқу орны инженерлік мамандарды даярлауда Ресейдегі ең жоғары деңгейлі білім орталықтарының бірі болатын. Мұнда ол заманауи техника, теміржол құрылысы, жобалау ғылымдары бойынша жан-жақты теориялық білім алды. Сабақтан тыс уақытта саяси өзгерістер мен қоғамдағы жаңғыру үрдістерін бақылап, ұлт мүддесі мен әділет мәселелері жөнінде ойланды. Осы кезең оның инженер ретінде қалыптасуымен қатар, қоғамға пайда келтіруге деген сенімін күшейтті.",
+ questions:[
+  {q:"Тынышбаев қай жерде жоғары білім алды?",options:["Санкт-Петербургте","Омбыда","Ташкентте","Қазанда"],a:"Санкт-Петербургте"},
+  {q:"Ол қандай салада білім алды?",options:["Теміржол инженериясы","Медицина","Музыка","Әдебиет"],a:"Теміржол инженериясы"},
+  {q:"Бұл кезеңде нені бақылап отырды?",options:["Саяси өзгерістерді","Тек табиғатты","Тек спорт жаңалықтарын","Тек музыка нарығын"],a:"Саяси өзгерістерді"}
+ ]
+},
+{
+ id:4,range:"1906–1911",
+ title:"Қоғамдық белсенділік және саяси күрес (1906–1911)",
+ text:"1906 жылдан бастап Тынышбаев қоғамдық-саяси аренаға белсене араласа бастады. Ол І Мемлекеттік Дума депутаты болып сайланып, қазақ халқының құқықтары, жер мәселесі, әділ басқару жүйесін қалыптастыру сияқты маңызды тақырыптарды көтерді. Оның сөздері мен ұсыныстары халықтың шынайы мұңын жеткізді. Бұл кезеңде ол ұлттық қозғалыс жетекшілерінің бірі саналып, ел ішіндегі өзгерістерге ықпал ете алды. Тынышбаевтың саяси қызметі қазақ қоғамында құқықтық ойлаудың, ұлттық мүдде жолындағы бірліктің қалыптасуына зор үлес қосты.",
+ questions:[
+  {q:"Тынышбаев қандай маңызды қызмет атқарды?",options:["Дума депутаты болды","Әнші болды","Спортшы атанды","Кеме жүргізді"],a:"Дума депутаты болды"},
+  {q:"Ол қандай мәселелерді көтерді?",options:["Жер және құқық мәселелерін","Тек музыка мәселесін","Тек ойын-сауықты","Жай ғана саяхаттауды"],a:"Жер және құқық мәселелерін"},
+  {q:"Бұл кезеңдегі рөлі қандай болды?",options:["Ұлттық қозғалыс жетекшісі","Тек ұстаз","Тек зерттеуші","Тек суретші"],a:"Ұлттық қозғалыс жетекшісі"}
+ ]
+},
+{
+ id:5,range:"1911–1917",
+ title:"Іргелі инженерлік жобалар кезеңі (1911–1917)",
+ text:"Бұл кезең Мұхамметжан Тынышбаевтың кәсіbi инженер ретінде биік деңгейге көтерілген уақыты болды. Ол Түркістан–Сібір теміржолының жобаларына қатысып, күрделі геодезиялық және құрылыс жұмыстарын басқарды. Жер бедерін зерттеу, көпірлер мен өткелдерді жобалау, көлік қатынасын тиімді жоспарлау сияқты техникалық міндеттерді сәтті орындады. Оның инженерлік дәлдігі мен аналитикалық ойлауы өңірдегі инфрақұрылым дамуына үлкен үлес қосты. Сонымен бірге ол халықтың тұрмысын жақсартуға бағытталған экономикалық бастамаларға пікір білдіріп отырды.",
+ questions:[
+  {q:"Тынышбаев қандай жобаларға қатысты?",options:["Теміржол құрылысына","Тек ауыл шаруашылығына","Сәулет өнеріне","Музыка жазуға"],a:"Теміржол құрылысына"},
+  {q:"Ол қандай міндеттерді атқарды?",options:["Геодезиялық және құрылыс жұмыстарын","Тек сурет салуды","Жай концерттер ұйымдастыруды","Тек спорт жарыстарын"],a:"Геодезиялық және құрылыс жұмыстарын"},
+  {q:"Бұл кезеңдегі еңбегі неге әсер етті?",options:["Инфрақұрылым дамуына","Тек сәнге","Тек ойын-сауыққа","Тек аспаздыққа"],a:"Инфрақұрылым дамуына"}
+ ]
+},
+{
+ id:6,range:"1917–1920",
+ title:"Алаш қозғалысы және ұлттық мемлекет идеясы (1917–1920)",
+ text:"1917–1920 жылдары Мұхамметжан Тынышбаев Алаш қозғалысында белсенді қызмет етті. Ол қазақ мемлекеттілігін құру, ұлттық автономия қалыптастыру, әділ басқару жүйесін енгізу жолында еңбек етті. Алаш зиялыларымен бірге елдің болашағына қатысты саяси бағдарламаларды дайындады. Бұл кезеңде ол инженер ғана емес, ұлт көшбасшыларының бірі ретінде танылып, ел тағдырына тікелей ықпал еткен тұлғаға айналды. Оның ойлары мен ұсыныстары ұлттық мүддеге негізделген, стратегиялық бағыттағы маңызды идеялар еді.",
+ questions:[
+  {q:"Тынышбаев қандай қозғалыста белсенді болды?",options:["Алаш қозғалысында","Тек спорт клубында","Музыкалық топта","Сауда гильдиясында"],a:"Алаш қозғалысында"},
+  {q:"Оның мақсаты не болды?",options:["Ұлттық автономия құру","Жай ғана концерт қою","Спорт залын салу","Жай саяхаттау"],a:"Ұлттық автономия құру"},
+  {q:"Бұл кезеңде ол кім ретінде танылды?",options:["Ұлт көшбасшысы ретінде","Тек аспаз ретінде","Тек суретші ретінде","Жай жүргізуші ретінде"],a:"Ұлт көшбасшысы ретінде"}
+ ]
+},
+{
+ id:7,range:"1920–1926",
+ title:"Ғылыми-зерттеу және әкімшілік қызметтер кезеңі (1920–1926)",
+ text:"Алаш қозғалысынан кейін Тынышбаев кеңестік кезеңнің алғашқы жылдарында да түрлі ғылыми, техникалық және әкімшілік қызметтер атқарды. Ол су шаруашылығы, жол құрылысы, аймақтық жоспарлау бағыттарында зерттеулер жүргізді. Сонымен қатар мәдени-ағартушылық жұмыстарға да атсалысты. Тынышбаевтың жобалары мен ұсыныстары аймақтардағы шаруашылықты реттеуге, табиғи ресурстарды тиімді пайдалануға, жол қатынасын жақсартуға бағытталды. Бұл кезеңде оның кәсіби білімі елдің даму стратегиясына нақты үлес қосты.",
+ questions:[
+  {q:"Тынышбаев қандай салаларда жұмыс істеді?",options:["Ғылым, инженерия және әкімшілік","Тек ән айту","Тек спорт","Тек сауда"],a:"Ғылым, инженерия және әкімшілік"},
+  {q:"Ол қандай бағытта зерттеу жүргізді?",options:["Су шаруашылығы мен жол құрылысы","Тек сән үлгісі","Тек музыка","Тек бейнелеу өнері"],a:"Су шаруашылығы мен жол құрылысы"},
+  {q:"Оның еңбегі неге ықпал етті?",options:["Аймақтық даму стратегиясына","Тек ойын-сауық индустриясына","Тек сәнге","Тек аспаздыққа"],a:"Аймақтық даму стратегиясына"}
+ ]
+},
+{
+ id:8,range:"Мұра және тарихи маңызы",
+ title:"Мұра және қазақ инженерлік мектебіне әсері",
+ text:"Мұхамметжан Тынышбаевтың мұрасы — инженерлік ғылым, ұлттық сана және мемлекеттілік идеяларының тоғысқан синтезі. Ол салған теміржолдар, жасаған жобалар, айтқан саяси ойлар қазақтың ХХ ғасырдағы даму бағытына тікелей әсер етті. Оның мұрасында инженерлік дәлдік, ұлттық мүдде, тарихи жауапкершілік ұштасып жатыр. Тынышбаев ұсынған техникалық шешімдер, жол қатынасы жобалары мен зерттеулері бүгінгі күнге дейін маңызын жоғалтқан жоқ. Ол ұлттық инженерлік кадрлардың қалыптасуына, елдің инфрақұрылымын жүйелеуге, ғылыми көзқарасты дамытуға айрықша ықпал еткен тұлға болды.",
+ questions:[
+  {q:"Тынышбаевтың мұрасы неден тұрады?",options:["Инженерлік және ұлттық идеялардан","Тек музыкалық туындылардан","Тек спорт жетістіктерінен","Тек сән жобаларынан"],a:"Инженерлік және ұлттық идеялардан"},
+  {q:"Оның техникалық шешімдері қайда маңызды болды?",options:["Инфрақұрылым мен жол қатынасында","Тек театрда","Тек кафе бизнесінде","Тек ойын-сауық орталықтарында"],a:"Инфрақұрылым мен жол қатынасында"},
+  {q:"Ол қандай мектептің қалыптасуына әсер етті?",options:["Қазақ инженерлік мектебінің","Тек аспаздық мектебінің","Тек музыка мектебінің","Тек би мектебінің"],a:"Қазақ инженерлік мектебінің"}
+ ]
+}
+];
+
+const yearsList=document.getElementById('yearsList');
+const panelTitle=document.getElementById('periodTitle');
+const panelRange=document.getElementById('periodRange');
+const panelDesc=document.getElementById('periodDesc');
+const quizArea=document.getElementById('quizArea');
+let activeId=null;
+
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+function initYears(){periods.forEach(p=>{const btn=document.createElement('button');btn.className='year-btn';btn.innerText=p.range;btn.dataset.id=p.id;btn.onclick=()=>selectPeriod(p.id);yearsList.appendChild(btn);});selectPeriod(periods[0].id);}  
+
+function selectPeriod(id){if(activeId===id)return;activeId=id;document.querySelectorAll('.year-btn').forEach(b=>{b.classList.toggle('active',Number(b.dataset.id)===id)});const p=periods.find(x=>x.id===id);panelTitle.innerText=p.title;panelRange.innerText=p.range;panelDesc.innerText=p.text;renderQuiz(p);}  
+
+function renderQuiz(p){quizArea.innerHTML='';p.questions.forEach((qObj,qi)=>{const card=document.createElement('div');card.className='qcard';const qtitle=document.createElement('div');qtitle.className='qtitle';qtitle.innerText=(qi+1)+'. '+qObj.q;card.appendChild(qtitle);
+
+const optsWrap=document.createElement('div');optsWrap.className='opts';const opts=qObj.options.map(t=>({text:t,correct:t===qObj.a}));shuffleArray(opts);
+opts.forEach((opt,idx)=>{const btn=document.createElement('button');btn.className='opt';btn.dataset.correct=opt.correct?'1':'0';btn.innerHTML=`<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;btn.onclick=()=>handleAnswer(btn,opt.correct);optsWrap.appendChild(btn);});
+
+card.appendChild(optsWrap);
+const fb=document.createElement('div');fb.className='feedback';card.appendChild(fb);
+quizArea.appendChild(card);});}
+
+function handleAnswer(btn,correct){const card=btn.closest('.qcard');if(card.dataset.answered)return;card.dataset.answered='1';card.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');if(correct){btn.classList.add('correct');card.querySelector('.feedback').innerText='Дұрыс жауап!';}else{btn.classList.add('wrong');card.querySelector('.feedback').innerText='Қате. Дұрыс жауап белгіленді.';revealCorrect(card);} }
+
+function revealCorrect(card){card.querySelectorAll('.opt').forEach(o=>{if(o.dataset.correct==='1'){o.classList.add('correct');}})}
+
+initYears();
+</script>
+</body>
+</html>

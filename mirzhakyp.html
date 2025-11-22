@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Міржақып Дулатов — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== BASIC & THEME ========== */
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{
+    margin:0;font-size:24px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* ========== TIMELINE ========== */
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;
+    min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:10px 12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .year-btn:hover{ transform:translateX(6px) }
+  .year-btn.active{
+    background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));
+    box-shadow: 0 8px 20px rgba(122,77,23,0.07);
+    border-color: rgba(122,77,23,0.08);
+  }
+
+  /* ========== CONTENT PANEL ========== */
+  .panel{
+    flex:1;
+    min-width:300px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .panel .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition: transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .period-desc.leave{
+    transform: translateY(8px);
+    opacity:0;
+  }
+
+  /* ========== TEST CARDS ========== */
+  .quiz{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+  .qcard{
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);
+    box-shadow: 0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;
+    background:transparent;font-weight:500;
+  }
+  .opt:hover{ transform: translateX(6px) }
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  }
+  .opt.correct{
+    background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));
+    border-color: rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));
+    border-color: rgba(180,30,30,0.08);
+    opacity:0.95;
+  }
+  .feedback{
+    margin-top:8px;font-size:13px;height:18px;transition:opacity .14s;
+  }
+
+  /* ========== FOOTER / META ========== */
+  .meta{
+    margin-top:18px;color:var(--muted);font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .timeline{flex-direction:column}
+    .years{width:100%}
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="avatar">МД</div>
+      <div>
+        <h1>Міржақып Дулатов — Тұлға беті</h1>
+        <p class="lead">Өмір кезеңдері, қысқаша мәліметтер және әр кезеңге 3 сұрақтық тест — интерактив, премиум дизайн.</p>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <aside class="years" id="yearsList" aria-label="Жылдар тізімі">
+        <!-- Buttons will be rendered here -->
+      </aside>
+
+      <main class="panel" id="panel" aria-live="polite">
+        <!-- Content will be rendered here -->
+        <div class="period-title">
+          <h2 id="periodTitle">Таңдаңыз бір кезең</h2>
+          <div style="color:var(--muted);font-size:13px" id="periodRange">1885 — 1935</div>
+        </div>
+
+        <div id="periodDesc" class="period-desc">
+          Аңғарма: сол жақтағы жылдар тізімінен бір кезеңді таңдаңыз. Әр кезеңнің астында орташа көлемдегі тарихи мәлімет пен 3 сұрақ бар.
+        </div>
+
+        <div id="quizArea" class="quiz" aria-live="polite"></div>
+
+        <div class="meta">
+          <div>Дерек көзі: жалпы тарихи шолу (орындаушылық мысал)</div>
+          <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+<script>
+/* ========= DATA: ПЕРИОДТАР, МӘТІН, СҰРАҚТАР (өзгерту оңай болу үшін массив) ========= */
+const periods = [
+  {
+    id:1, range:"1885–1896",
+    title:"Туған жері және алғашқы жылдары (1885–1896)",
+    text: "Міржақып Дулатовтың алғашқы жылдары — ұлттық мәдениет пен дәстүрге бай ортада өтті. Ол жас кезінен отбасылық әңгімелерден, ауыл өмірінің көріністерінен әсер алып, ұлттық тарих пен тілге деген қызығушылықты бойына сіңірді. Бұл кезеңде жас Міржақыптың назарында халық поэзиясы, сөз өнері және ауызекі мол мұра болды. Ол ауыл мектебінде алғашқы білім негізін алып, ерте жастан оқуға деген ынтасын көрсетті. Осындай тамырлы орта оның өмірлік ұстанымдары мен болашақтағы қоғамдық қызметінің алғышарты болды — ұлттық санаға ерекше көңіл бөлді, сөйтіп жас кезінде қалыптасқан көріністер оның шығармашылығында кейіннен жиі көрініс табады.",
+    questions:[
+      { q:"Міржақыптың алғашқы жылдары қандай ортада өтті?", options:["Ұлттық және ауылдық ортада","Қаладағы елиталық ортада","Шетелдік ортада","Теңіз жағасында"], a:"Ұлттық және ауылдық ортада" },
+      { q:"Жас Міржақып қандай мұраларға қызықты болды?", options:["Ауызекі поэзия мен сөз өнеріне","Қолөнерге ғана","Ғылымға түгел түсіп","Футболға"], a:"Ауызекі поэзия мен сөз өнеріне" },
+      { q:"Ол алғашқы білімді қай жерде алды?", options:["Ауыл мектебінде","Университетте","Жеке репетитордан емес","Сыртқы оқу арқылы"], a:"Ауыл мектебінде" }
+    ]
+  },
+  {
+    id:2, range:"1896–1906",
+    title:"Бастапқы білім және әдеби серпіліс (1896–1906)",
+    text: "Бұл кезеңде Міржақып өз білімін жетілдіру мақсатында оқып, әдеби ортаға жақындай бастады. Ол шеткі дәстүрлі білім жүйесімен қатар, заманауи ой-пікірлер мен реформалық идеяларға қызығушылық танытты. Осы жылдары жастық шабытты өлеңдер жазып, қазақ тілі мен халық әдебиетінің байлығын зерттеді. Міржақыптың жазушылық қабілеті мен қоғамға деген назары артып, ол мақалалар мен эсселер арқылы өз ойларын білдіре бастады. Бұл алғашқы шығармашылық кезең оның кейінгі қоғамдық және әдеби белсенділігінің іргетасын қалады, тіл мен мәдениет мәселелеріне терең қатысуға дайындалды.",
+    questions:[
+      { q:"1896–1906 кезеңінде Міржақып не істеді?", options:["Оқып, әдеби ортаға жақындады","Тек шаруашылықпен айналысты","Көбіне авиацияны зерттеді","Кеме жүргізді"], a:"Оқып, әдеби ортаға жақындады" },
+      { q:"Ол осы жылдары неден жазды?", options:["Өлеңдер мен мақалалардан","Тек техникалық манускрипттерден","Күнделікке емес","Тек аудиожазбаларға"], a:"Өлеңдер мен мақалалардан" },
+      { q:"Бұл кезең оның неге негіз болды?", options:["Келесі қоғамдық және әдеби белсенділікке","Тек спорттық мансапқа","Тек саяхатқа","Кулинарияға"], a:"Келесі қоғамдық және әдеби белсенділікке" }
+    ]
+  },
+  {
+    id:3, range:"1906–1914",
+    title:"Ағартушылық және қоғамдық бастамалар (1906–1914)",
+    text: "1906 жылдан бастап Міржақып ағартушылық қызметпен белсенді айналыса бастады: ол мектептер ашуға, оқу құралдарын жасауға және халық арасында білімді насихаттауға үлес қосты. Оның шығармашылығы мен мақалалары білім мен мәдениеттің маңызын көтеріп, қоғамды жаңғыруға шақырды. Бұл кезеңде ол жастарды тәрбиелеуге ерекше ден қойып, ұлттық рухты ояту мәселесін көтерді. Сонымен бірге Міржақып қоғамдық мәселелерді талқылап, пікірсайысқа қатысып, халық арасында білімге деген қызығушылықты арттыруға күш салды. Оның идеялары мектепке және жалпы қоғамдық тәрбиеге бағытталған практикалық шешімдерге жол ашты.",
+    questions:[
+      { q:"1906–1914 жылдары Міржақып қандай қызметпен белсенді айналысты?", options:["Ағартушылықпен және мектеп ісімен","Тек саудамен","Тек саяхатпен","Тек музыкамен"], a:"Ағартушылықпен және мектеп ісімен" },
+      { q:"Оның шығармашылығы нені насихаттады?", options:["Білім мен мәдениетті","Көлік жүргізуді","Тек ойын-сауықты","Тек аспаздықты"], a:"Білім мен мәдениетті" },
+      { q:"Міржақып нені дамытуға күш салды?", options:["Жастардың тәрбиесін және ұлттық рухты","Кеме флотын","Кино өндірісін","Автодорожный инфрақұрылымды"], a:"Жастардың тәрбиесін және ұлттық рухты" }
+    ]
+  },
+  {
+    id:4, range:"1914–1920",
+    title:"Саяси белсенділік пен ұлттық сананың оянуы (1914–1920)",
+    text: "Бұл кезең Міржақыптың қоғамдық және саяси көзқарастарының қатты белең алған уақыты болды. Ол ұлттық мүдделерді қорғауға бағытталған жұмыспен айналысып, мәдени және білім беру саласындағы реформа идеяларын ортаға салды. Осы жылдары ол түрлі қоғамдық ұйымдар мен басылымдар арқылы өз ойларын айқын жеткізіп, жастар арасында ұлттық сана мен жауапкершілік сезімін қалыптастыруға күш жұмсады. Міржақыптың мақалалары мен сөздері халық арасында кең талқыланып, оның ықпалы өсе түсті. Осы кезеңдегі әрекеттері қоғамда мәдени үдерістер мен ұлттық пікірталастарға серпін берді.",
+    questions:[
+      { q:"1914–1920 кезеңінде Міржақып неге көңіл бөлді?", options:["Ұлттық мүдде мен білімге","Тек шетелдегі бизнеске","Тек спорттық жарыстарға","Тек ғылыми зерттеулерге"], a:"Ұлттық мүдде мен білімге" },
+      { q:"Ол ойларын қай арқылы жеткізді?", options:["Басылымдар мен қоғамдық ұйымдар арқылы","Тек жеке ноталар арқылы","Тек көркем фильмдер арқылы","Тек музыкалық композициялар арқылы"], a:"Басылымдар мен қоғамдық ұйымдар арқылы" },
+      { q:"Оның ықпалы неге әкелді?", options:["Мәдени үдерістерге және пікірталастарға","Кеме жасауда жетістікке","Тек спортқа ғана","Тек саяхатқа ғана"], a:"Мәдени үдерістерге және пікірталастарға" }
+    ]
+  },
+  {
+    id:5, range:"1920–1926",
+    title:"Лингвистикалық және редакторлық жұмыстары (1920–1926)",
+    text: "1920-жылдар Міржақып үшін тілге, сөзге және баспа ісіне қатысты жұмыстар кезеңі ретінде есте қалды. Ол тіл мәселелеріне ерекше көңіл бөліп, мақалалар, аудармалар және редакторлық еңбектер арқылы қазақ тілінің дамуына үлес қосты. Сондай-ақ ол мектептер үшін мәтіндер дайындап, оқу құралдарын жақсартуға ұсыныстар енгізді. Бұл жылдары Міржақыптың еңбектері қоғамдық деңгейде танылып, оның ойлары оқулықтар мен мерзімді баспасөзде жарияланып отырды. Оның жазғандары тіл мәдениетін нығайтуға және білім беру жүйесін жетілдіруге бағытталды, соның арқасында жаңа ұрпақтың танымы кеңейе түсті.",
+    questions:[
+      { q:"1920–1926 жылдары Міржақып не істеді басты түрде?", options:["Тіл, баспа және редакторлық жұмыстармен","Тек ауылшаруашылықпен","Кино түсірумен","Музыкалық турлармен"], a:"Тіл, баспа және редакторлық жұмыстармен" },
+      { q:"Оның еңбектері қайда жарияланды?", options:["Оқулықтар мен мерзімді баспасөзде","Тек кинофильмдерде","Желілік подкастарда ғана","Тек жеке дневниктерде"], a:"Оқулықтар мен мерзімді баспасөзде" },
+      { q:"Бұл жұмыстың әсері неде көрінді?", options:["Тіл мәдениетін нығайтуда","Кеме салуда","Тек спорт нәтижеінде","Тек сән индустриясында"], a:"Тіл мәдениетін нығайтуда" }
+    ]
+  },
+  {
+    id:6, range:"1926–1930",
+    title:"Шығармашылықтың тереңдеуі (1926–1930)",
+    text: "Осы жылдар Міржақыптың әдеби және публицистикалық шеберлігінің тереңдеу кезеңі болды. Ол поэзия мен публицистикада ұлттық мәселелерді, қоғамның ахуалын, адам мен ұлт тағдырын өткірлікпен көтерді. Жазғандары арқылы қоғамға ой салып, жастарды ойлануға шақырды. Сонымен қатар бұл уақытта ол тілдік және әдеби тәжірибесін жинақтап, кейінгі зерттеулерге негіз болатын материалдар қалдырды. Оның шығармалары оқырмандар арасында үлкен резонанс туғызды, ал идеялары педагогика мен мәдениет саласында қолдануға лайықты деп танылды. Бұл шығармашылық белсенділігі оның мәдени әсерін арттырды.",
+    questions:[
+      { q:"1926–1930 жылдары Міржақып қандай тақырыптарды көтерді?", options:["Ұлттық мәселелер мен адам тағдыры","Тек спорт нәтижелері","Көлік инфрақұрылымын","Тек халықаралық сауда туралы"], a:"Ұлттық мәселелер мен адам тағдыры" },
+      { q:"Оның шығармаларының әсері неде көрінді?", options:["Педагогика мен мәдениетте","Тек ауа райы болжамында","Тек тамақ өнеркәсібінде","Тек сән көрсетуінде"], a:"Педагогика мен мәдениетте" },
+      { q:"Бұл кезеңде оның жұмыс стилі қалай сипатталды?", options:["Терең, публицистикалық және әдеби","Жай ғана техникалық","Тек ойыншықтық","Тек есептік"], a:"Терең, публицистикалық және әдеби" }
+    ]
+  },
+  {
+    id:7, range:"1930–1935",
+    title:"Соңғы жылдары және қоғамдық ықпалы (1930–1935)",
+    text: "1930 жылдардың басы Міржақыптың қоғамдық ықпалы мен шығармашылық беделінің сақталған уақыты болды. Бұл кезеңде ол өзінің бұрынғы идеяларын жалғастырып, оқу мен мәдениетті дамыту мәселелеріне қатысты жазбалар жазатын. Оның көзқарастары қоғамдық талқылауларда жиі пайда болып, жастар мен зиялыларға бағыт-бағдар беріп отырды. Сондай-ақ ол жүйелі еңбектер мен мақалалар арқылы тіл мәдениетін және білім беру тәжірибесін арттыру ісіне үлес қосты. Соңғы жылдарындағы оның еңбектері мен сөздері кейінгі зерттеушілер мен ұстаздар үшін маңызды дереккөзіне айналды.",
+    questions:[
+      { q:"1930–1935 жылдарында Міржақып не істеді?", options:["Қоғамдық талқылауларға қатысып, жазбалар жазды","Тек саяхаттаумен айналысты","Кафе иеленді","Тек спортшы болды"], a:"Қоғамдық талқылауларға қатысып, жазбалар жазды" },
+      { q:"Оның еңбектері кімдерге бағытталды?", options:["Жастар мен зиялыларға","Тек шетелдіктерге","Тек кәсіпкерлерге","Тек спортшыларға"], a:"Жастар мен зиялыларға" },
+      { q:"Соңғы жылдардағы еңбектері неге арналған болды?", options:["Тіл мәдениеті мен білімге","Тек технологияға","Тек сәнге","Тек ойын-сауыққа"], a:"Тіл мәдениеті мен білімге" }
+    ]
+  },
+  {
+    id:8, range:"Мұра және сабақ (Жалпы бағасы)",
+    title:"Мұра және ұлттық санаға тигізген әсері",
+    text: "Міржақып Дулатовтың қалдырған мұрасы — ұлттық тіл мен мәдениетті қорғау және дамытуға бағытталған ірі үлес. Оның жазбалары, мақалалары мен педагогикалық ұсыныстары қазақ қоғамдық-саяси және мәдени өмірінің дамуына ықпал етті. Міржақыптың шығармашылығы халықтың өзіндік болмысын тануға, тілдік мәдениетті нығайтуға және ұрпаққа ұлттық тәрбие беруге бағытталды. Оның еңбектері мектеп бағдарламаларында, баспасөзде және зерттеулерде қолданылып келеді. Мұра ретінде қалдырған практикалық нұсқаулар мен идеялар кейінгі зиялыларға және педагогтарға сабақ болды, ұлттық сананы қалыптастыруда маңызды рөл атқарды.",
+    questions:[
+      { q:"Міржақыптың басты мұрасы неге қатысты болды?", options:["Тіл мен мәдениетті қорғауға және дамытуға","Кеме флотын салуға","Тек экономикалық реформаларға","Тек спортқа"], a:"Тіл мен мәдениетті қорғауға және дамытуға" },
+      { q:"Оның еңбектері қайда қолданылды?", options:["Мектеп бағдарламаларында және зерттеулерде","Тек музейде ғана","Тек театрда","Тек сазгерлік еңбектерде"], a:"Мектеп бағдарламаларында және зерттеулерде" },
+      { q:"Міржақыптың мұрасы кейінгі кімдерге пайдалы болды?", options:["Зиялылар мен педагогтарға","Тек кәсіпкерлерге","Тек ойыншыларға","Тек туристерге"], a:"Зиялылар мен педагогтарға" }
+    ]
+  }
+];
+
+/* ========= RENDERING ========= */
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+/* shuffle helper для опциялардың орындарын ауыстыру */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* create year buttons */
+function initYears(){
+  periods.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.innerText = p.range;
+    btn.setAttribute('data-id', p.id);
+    btn.addEventListener('click', ()=> selectPeriod(p.id));
+    yearsList.appendChild(btn);
+  });
+  // Activate first by default
+  selectPeriod(periods[0].id);
+}
+
+/* select period */
+function selectPeriod(id){
+  if(activeId === id) return;
+  activeId = id;
+  // update active button styles
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.getAttribute('data-id'))===id);
+  });
+
+  const p = periods.find(x=>x.id===id);
+  if(!p) return;
+
+  // animate text change
+  panelTitle.style.opacity = 0;
+  panelDesc.classList.remove('enter');
+  setTimeout(()=>{
+    panelTitle.innerText = p.title;
+    panelRange.innerText = p.range;
+    panelDesc.innerText = p.text;
+    panelTitle.style.opacity = 1;
+    panelDesc.classList.add('enter');
+  },160);
+
+  // render quiz
+  renderQuiz(p);
+}
+
+/* render quiz for a period */
+function renderQuiz(p){
+  quizArea.innerHTML = ''; // clear
+
+  p.questions.forEach((qObj, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const qtitle = document.createElement('div');
+    qtitle.className = 'qtitle';
+    qtitle.innerText = (qi+1) + '. ' + qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'opts';
+
+    // build option objects then shuffle
+    const opts = qObj.options.map(optText => ({text:optText, correct: optText === qObj.a}));
+    shuffleArray(opts);
+
+    opts.forEach((opt, idx)=>{
+      const optBtn = document.createElement('button');
+      optBtn.className = 'opt';
+      optBtn.type = 'button';
+      optBtn.innerHTML = `<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;
+      // store correctness on element dataset for robust checking
+      optBtn.dataset.correct = opt.correct ? '1' : '0';
+      optBtn.addEventListener('click', ()=>{
+        handleAnswer(optBtn, opt.correct, qtitle);
+      });
+      optsWrap.appendChild(optBtn);
+    });
+
+    card.appendChild(optsWrap);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.setAttribute('aria-live','polite');
+    card.appendChild(feedback);
+
+    quizArea.appendChild(card);
+  });
+}
+
+/* handle answer click */
+function handleAnswer(button, correct, qtitle){
+  const card = button.closest('.qcard');
+  if(!card || card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    o.style.pointerEvents = 'none';
+  });
+
+  // Mark clicked
+  if(correct){
+    button.classList.add('correct');
+    showFeedback(card, 'Дұрыс жауап — керемет!');
+  } else {
+    button.classList.add('wrong');
+    showFeedback(card, 'Қате. Дұрыс жауап төменде көрсетіледі.');
+    // reveal correct one
+    revealCorrect(card);
+  }
+
+  // small celebratory animation
+  button.animate([
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.03)' },
+    { transform: 'scale(1)' }
+  ], { duration: 260, easing: 'ease-out' });
+}
+
+/* show feedback text */
+function showFeedback(card, text){
+  const fb = card.querySelector('.feedback');
+  fb.innerText = text;
+}
+
+/* reveal correct answer visually by using dataset correctness */
+function revealCorrect(card){
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    if(o.dataset.correct === '1'){
+      o.classList.add('correct');
+    } else {
+      if(!o.classList.contains('wrong')){
+        o.style.opacity = '0.9';
+      }
+    }
+  });
+}
+
+/* INIT */
+initYears();
+
+</script>
+</body>
+</html>

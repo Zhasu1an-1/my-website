@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Абай Құнанбайұлы — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== BASIC & THEME ========== */
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{
+    margin:0;font-size:24px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* ========== TIMELINE ========== */
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;
+    min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:10px 12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .year-btn:hover{ transform:translateX(6px) }
+  .year-btn.active{
+    background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));
+    box-shadow: 0 8px 20px rgba(122,77,23,0.07);
+    border-color: rgba(122,77,23,0.08);
+  }
+
+  /* ========== CONTENT PANEL ========== */
+  .panel{
+    flex:1;
+    min-width:300px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .panel .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition: transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .period-desc.leave{
+    transform: translateY(8px);
+    opacity:0;
+  }
+
+  /* ========== TEST CARDS ========== */
+  .quiz{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+  .qcard{
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);
+    box-shadow: 0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;
+    background:transparent;font-weight:500;
+  }
+  .opt:hover{ transform: translateX(6px) }
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  }
+  .opt.correct{
+    background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));
+    border-color: rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));
+    border-color: rgba(180,30,30,0.08);
+    opacity:0.95;
+  }
+  .feedback{
+    margin-top:8px;font-size:13px;height:18px;transition:opacity .14s;
+  }
+
+  /* ========== FOOTER / META ========== */
+  .meta{
+    margin-top:18px;color:var(--muted);font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .timeline{flex-direction:column}
+    .years{width:100%}
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="avatar">АҚ</div>
+      <div>
+        <h1>Абай Құнанбайұлы — Тұлға беті</h1>
+        <p class="lead">Өмір кезеңдері, қысқаша мәліметтер және әр кезеңге 3 сұрақтық тест — интерактив, премиум дизайн.</p>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <aside class="years" id="yearsList" aria-label="Жылдар тізімі">
+        <!-- Buttons will be rendered here -->
+      </aside>
+
+      <main class="panel" id="panel" aria-live="polite">
+        <!-- Content will be rendered here -->
+        <div class="period-title">
+          <h2 id="periodTitle">Таңдаңыз бір кезең</h2>
+          <div style="color:var(--muted);font-size:13px" id="periodRange">1845 — 1904</div>
+        </div>
+
+        <div id="periodDesc" class="period-desc">
+          Аңғарма: сол жақтағы жылдар тізімінен бір кезеңді таңдаңыз. Әр кезеңнің астында орташа көлемдегі тарихи мәлімет пен 3 сұрақ бар.
+        </div>
+
+        <div id="quizArea" class="quiz" aria-live="polite"></div>
+
+        <div class="meta">
+          <div>Дерек көзі: жалпы тарихи шолу (орындаушылық мысал)</div>
+          <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+<script>
+/* ========= DATA: ПЕРИОДТАР, МӘТІН, СҰРАҚТАР (өзгерту оңай болу үшін массив) ========= */
+const periods = [
+  {
+    id:1, range:"1845–1855",
+    title:"Балалық және шығу тегі (1845–1855)",
+    text: "Абай Құнанбайұлы 1845 жылы қазіргі Шығыс Қазақстан өңірінде дүниеге келіп, текті, әлді, ел ішінде беделі зор әулетте өседі. Әкесі Құнанбай Өскенбайұлы — өз заманында ел билігіне ықпал еткен, тәртіп пен әділдікке мән берген би әрі болыс болған тұлға. Балалық шағында Абай ауылда жүріп, қазақ даласының тұрмысын, салт-дәстүрін, ел ішіндегі қарым-қатынасты ерте жасынан бойына сіңірді. Ол жастайынан зерек, есте сақтау қабілеті мықты болып, үлкендердің сөзін ұғып, шешендік пен ойшылдыққа бейімділігін көрсете бастады.",
+    questions:[
+      {
+        q:"Абай қай жылы дүниеге келді?",
+        options:["1845","1830","1850","1860"],
+        a:"1845"
+      },
+      {
+        q:"Абайдың әкесінің аты кім?",
+        options:["Құнанбай","Әлихан","Мұқағали","Саржан"],
+        a:"Құнанбай"
+      },
+      {
+        q:"Абайдың балалығы қай ортада өтті?",
+        options:["Ауылдық орта","Қала ортасы","Шет елде","Аралда"],
+        a:"Ауылдық орта"
+      }
+    ]
+  },
+  {
+    id:2, range:"1855–1865",
+    title:"Бастапқы білім және медресе (1855–1865)",
+    text: "Бұл кезеңде Абай діни әрі әдеби білімнің негізін меңгеру үшін Семей қаласындағы медресеге оқуға жіберіледі. Медреседе ол Құран, хадис, араб-парсы тілдері, шығыс әдебиеті сияқты маңызды пәндерді оқиды. Әсіресе Науаи, Фирдоуси, Сағди, Хафиз сынды шығыс классиктерінің еңбектері оның дүниетанымына әсер етеді. Сонымен қатар Абай осы жылдары қалалық кітапханалар мен мешіт жанындағы мұғалімдерден қосымша білім алып, өзіндік ойлау қабілетін дамытады. Бұл кезең оның кейінгі ақындық жолының берік іргетасы болды.",
+    questions:[
+      { q:"Абай қай жерде дәстүрлі білім алды?", options:["Медреседе","Университетте","Мектепте","Жеке репетитордан"], a:"Медреседе" },
+      { q:"Осы кезеңде Абай қай бағыттағы әдебиетпен танысты?", options:["Шығыс классикасы","Заманауи роман","Ғылыми фантастика","Саяси насихат"], a:"Шығыс классикасы" },
+      { q:"Медресе білімінің негізгі тегі қандай болды?", options:["Діни және әдеби","Сайлау және құқық","Экономика","Агрономия"], a:"Діни және әдеби" }
+    ]
+  },
+  {
+    id:3, range:"1865–1875",
+    title:"Қоғамдық қызмет және би болу (1865–1875)",
+    text: "Бұл уақытта Абай әкесінің қасында жүріп ел ішіндегі билік, дау-дамай шешу, ру аралық мәселелерді басқару ісіне араласа бастайды. Әділ шешім шығара білуі, сабырлы мінезі мен сөзге тоқтайтын қасиеті оны халыққа танымал ете түсті. Ол билік жүргізудің кемшіліктерін, қоғамдағы теңсіздіктерді, надандық пен рушылдықтың зиянын терең түсінді. Абай осы кезеңде үлкендерден тәлім-тәрбие алып, ел басқарудың нәзік қырларын үйренді. Бұл тәжірибе оның кейінгі философиялық ойларының қалыптасуына маңызды ықпал етті.",
+    questions:[
+      { q:"Абай қай салада қызмет атқарғаны айтылды?", options:["Әкімшілік","Медицина","Сауда","Кеме жасау"], a:"Әкімшілік" },
+      { q:"Оның қоғамдық қызметіне не әсер етті?", options:["Әкесі мен дәстүр","Шетелдік саяхат","Өнеркерлік","Көп оқымау"], a:"Әкесі мен дәстүр" },
+      { q:"Бұл кезеңде Абай қоғамдық іске қалай қарайтын болды?", options:["Белсенді","Баяу","Қатыспау","Тек оқуға"], a:"Белсенді" }
+    ]
+  },
+  {
+    id:4, range:"1875–1885",
+    title:"Шығармашылық бастаулары (1875–1885)",
+    text: "Осы жылдары Абай халық өмірін, елдің рухани күйін, әлеуметтік мәселелерін терең зерттей бастайды. Шешендік өнер мен шығыс поэзиясына қызығушылығы күшейіп, алғашқы өлеңдерін жазуға кіріседі. Оның шығармашылығында надандық, жалқаулық, екіжүзділікке қарсы сынау, адамгершілік пен еңбек құндылықтарын насихаттау айқын көрінеді. Бұл кезеңде Абай жаңа стиль қалыптастыруды мақсат етіп, қазақ поэзиясын мазмұн және форма жағынан жаңартуға талпынды. Ойлау қабілетінің тереңдеуі оның ақындық жолының жаңа биігіне жол ашты.",
+    questions:[
+      { q:"Абай бірінші кезекте қандай жанрға бет бұрды?", options:["Поэзия","Драма","Ғылыми мақала","Әңгіме"], a:"Поэзия" },
+      { q:"Оның шығармашылығында басты тақырып қандай болды?", options:["Әлеуметтік және философиялық","Ғылым жетістіктері","Космонавтика","Спорт"], a:"Әлеуметтік және философиялық" },
+      { q:"Бұл кезеңде Абай не істеді?", options:["Өлең жазды","Жарыс өткізді","Саяхатқа кетті","Фильм түсірді"], a:"Өлең жазды" }
+    ]
+  },
+  {
+    id:5, range:"1885–1890",
+    title:"Философиялық өлеңдер және аудармалар (1885–1890)",
+    text: "Абай бұл кезеңде адамның ішкі жан дүниесі, қоғамдағы адам рөлі, білім мен еңбек маңызын жырлаған философиялық өлеңдер жазады. Сонымен бірге Пушкин, Лермонтов, Крылов сияқты орыс классиктерінің шығармаларын қазақ тіліне аударып, ұлттық әдебиетті жаңа деңгейге көтерді. Аудармалары тек тілдік емес, мағыналық дәлдігімен ерекшеленді. Осы жылдары Абай поэзияны тереңдетіп, қазақ оқырманына бұрын болмаған жаңа идеялар ұсынды. Бұл кезең оның ойшылдық болмысының қалыптасқан тұсы болды.",
+    questions:[
+      { q:"Абай не жазды және не аударды?", options:["Философиялық өлеңдер және аудармалар","Техникалық нұсқаулық","Аңыз-әңгімелер","Күнделік"], a:"Философиялық өлеңдер және аудармалар" },
+      { q:"Осы кезеңде аудармалар қай тіл арқылы әсер етті?", options:["Орыс тілі арқылы","Французша","Арабша","Кәрісше"], a:"Орыс тілі арқылы" },
+      { q:"Абай өлеңдерінің негізгі мазмұны неге арналды?", options:["Адам және қоғам мәселелеріне","Ғасыр жаңалықтарына","Ақша табуға","Спортқа"], a:"Адам және қоғам мәселелеріне" }
+    ]
+  },
+  {
+    id:6, range:"1890–1895",
+    title:"Орыс мәдениетімен байланыс (1890–1895)",
+    text: "Абай орыс әдебиеті мен мәдениетіне терең үңіліп, Еуропалық ойшылдардың еңбектерін алғаш рет жүйелі түрде оқыды. Оның дүниетанымы кеңейіп, өмірге, адамға, қоғамға деген көзқарасы өзгере түсті. Ол аударма жасау арқылы қазақ тіліне жаңа ұғымдар, жаңа поэтикалық формалар енгізді. Орыс мәдениетімен байланыс тек әдеби тұрғыдан ғана емес, жалпы ойлау мәдениетін дамытуға әсер етті. Осы кезеңде Абайдың гуманистік, ағартушылық көзқарасы қалыптасып, шығармашылығы жаңа биікке көтерілді.",
+    questions:[
+      { q:"Абайды қай мәдениет қатты ықпал етті?", options:["Орыс мәдениеті","Жапон мәдениеті","Қытай өнері","Индус әдебиеті"], a:"Орыс мәдениеті" },
+      { q:"Бұл әсер қандай бағытта болды?", options:["Аудармалар мен ой-танымда кеңею","Тек спортқа қызығу","Техникалық білім","Медицинаға бет бұру"], a:"Аудармалар мен ой-танымда кеңею" },
+      { q:"Абай кімдерден ықпал алды?", options:["Орыс ақындары мен ойшылдарынан","Кеңестік режиссерлардан","Американдық сазгерлерден","Қытай суретшілерінен"], a:"Орыс ақындары мен ойшылдарынан" }
+    ]
+  },
+  {
+    id:7, range:"1895–1900",
+    title:"«Қара сөздер» кезеңі (1895–1900)",
+    text: "Бұл кезең Абай шығармашылығының шыңы болып саналады. «Қара сөздерінде» ол қазақ қоғамындағы түрлі мәселелерді — білімсіздік, жалқаулық, рушылдық, әділетсіздік, тәрбиенің әлсіздігін терең талдады. Әр қара сөзі адамның жан дүниесін тазартуға, рухани жетілуге бағытталған философиялық еңбектерден тұрады. Абай бұл туындыларында ұлттық болмыс пен адамдық құндылықтарды ұштастырып, халықты ойлануға, ізденуге шақырды. «Қара сөздер» қазақ әдебиетінде бұрын болмаған жаңа жанр ретінде орнықты.",
+    questions:[
+      { q:"Абай қай шығармалық жанрда маңызды еңбектер жазды?", options:["Қара сөздер","Роман","Тағам рецепті","Ән жинағы"], a:"Қара сөздер" },
+      { q:"Қара сөздер негізінен не туралы?", options:["Тәрбие, қоғам, мораль","Туризм","Экономика","Ғылым"], a:"Тәрбие, қоғам, мораль" },
+      { q:"Қара сөздер қай уақытқа жататын шығарма?", options:["1895–1900","1860–1870","1905–1910","1830–1840"], a:"1895–1900" }
+    ]
+  },
+  {
+    id:8, range:"1900–1904",
+    title:"Соңғы жылдар және мұра (1900–1904)",
+    text: "Соңғы жылдары Абай шығармашылық жұмысын тоқтатпай, өлеңдер жазып, тәрбиелік бағыттағы ойларын жалғастырды. Оның денсаулығы әлсірегенімен, рухани дүниесі бұрынғыдан да тереңдей түсті. Осы кезеңде ол айналасына адалдық, білім, еңбек, әділдік жөнінде өсиет айтумен болды. 1904 жылы дүниеден өткен Абай қазақ халқының мәдениеті мен ұлт санасының дамуына өлшеусіз үлес қалдырды. Оның еңбектері кейінгі ғасырлардағы әдебиет пен қоғам ойына күшті әсер етті.",
+    questions:[
+      { q:"Абай қай жылы қайтыс болды?", options:["1904","1899","1910","1888"], a:"1904" },
+      { q:"Абайдың мұрасы қай салаға зор әсер етті?", options:["Қазақ әдебиеті мен ой-санасына","Техникалық прогресске","Автомобиль өнеркәсібіне","Саяси партияларға"], a:"Қазақ әдебиеті мен ой-санасына" },
+      { q:"Осы кезеңде Абай не істеді?", options:["Шығармашылықпен айналысты","Олимпиадаға қатысты","Фильм түсірді","Кеме жүргізді"], a:"Шығармашылықпен айналысты" }
+    ]
+  }
+];
+
+/* ========= RENDERING ========= */
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+/* shuffle helper для опциялардың орындарын ауыстыру */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* create year buttons */
+function initYears(){
+  periods.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.innerText = p.range;
+    btn.setAttribute('data-id', p.id);
+    btn.addEventListener('click', ()=> selectPeriod(p.id));
+    yearsList.appendChild(btn);
+  });
+  // Activate first by default
+  selectPeriod(periods[0].id);
+}
+
+/* select period */
+function selectPeriod(id){
+  if(activeId === id) return;
+  activeId = id;
+  // update active button styles
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.getAttribute('data-id'))===id);
+  });
+
+  const p = periods.find(x=>x.id===id);
+  if(!p) return;
+
+  // animate text change
+  panelTitle.style.opacity = 0;
+  panelDesc.classList.remove('enter');
+  setTimeout(()=>{
+    panelTitle.innerText = p.title;
+    panelRange.innerText = p.range;
+    panelDesc.innerText = p.text;
+    panelTitle.style.opacity = 1;
+    panelDesc.classList.add('enter');
+  },160);
+
+  // render quiz
+  renderQuiz(p);
+}
+
+/* render quiz for a period */
+function renderQuiz(p){
+  quizArea.innerHTML = ''; // clear
+
+  p.questions.forEach((qObj, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const qtitle = document.createElement('div');
+    qtitle.className = 'qtitle';
+    qtitle.innerText = (qi+1) + '. ' + qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'opts';
+
+    // build option objects then shuffle
+    const opts = qObj.options.map(optText => ({text:optText, correct: optText === qObj.a}));
+    shuffleArray(opts);
+
+    opts.forEach((opt, idx)=>{
+      const optBtn = document.createElement('button');
+      optBtn.className = 'opt';
+      optBtn.type = 'button';
+      optBtn.innerHTML = `<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;
+      optBtn.addEventListener('click', ()=>{
+        handleAnswer(optBtn, opt.correct, qtitle);
+      });
+      optsWrap.appendChild(optBtn);
+    });
+
+    card.appendChild(optsWrap);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.setAttribute('aria-live','polite');
+    card.appendChild(feedback);
+
+    quizArea.appendChild(card);
+  });
+}
+
+/* handle answer click */
+function handleAnswer(button, correct, qtitle){
+  const card = button.closest('.qcard');
+  if(!card || card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    o.style.pointerEvents = 'none';
+    // reveal which is correct
+    const isCorrect = o.innerText.trim().endsWith(getAnswerTextFromElement(o));
+    // But simpler: use dataset? We didn't store—so mark by checking background text equality
+  });
+
+  // Mark clicked
+  if(correct){
+    button.classList.add('correct');
+    showFeedback(card, 'Дұрыс жауап — керемет!'); // Kazakh: Correct
+  } else {
+    button.classList.add('wrong');
+    // show which one was correct
+    const all = card.querySelectorAll('.opt');
+    all.forEach(o=>{
+      // extract option text (remove leading letter)
+      const txt = o.innerText.replace(/^[A-Z]\s*/,'').trim();
+      // The correct option text is the one whose element has text equal to any original correct string:
+      // We can check by comparing with period data via title match
+    });
+    showFeedback(card, 'Қате. Дұрыс жауап төменде көрсетіледі.');
+    // reveal correct one
+    revealCorrect(card);
+  }
+
+  // small celebratory animation
+  button.animate([
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.03)' },
+    { transform: 'scale(1)' }
+  ], { duration: 260, easing: 'ease-out' });
+}
+
+/* show feedback text */
+function showFeedback(card, text){
+  const fb = card.querySelector('.feedback');
+  fb.innerText = text;
+}
+
+/* reveal correct answer visually by comparing text with periods data */
+function revealCorrect(card){
+  // get question title
+  const qtitle = card.querySelector('.qtitle').innerText.replace(/^\d+\.\s*/,'').trim();
+  // find current period and its question object
+  const curP = periods.find(p => p.title === document.getElementById('periodTitle').innerText);
+  if(!curP){ // fallback: find by range
+    const range = document.getElementById('periodRange').innerText;
+    curP = periods.find(p=>p.range===range);
+  }
+  // find matching qObj
+  let qObj = null;
+  if(curP){
+    qObj = curP.questions.find(q => q.q === qtitle);
+  } else {
+    // fallback: try by question text contained
+    periods.forEach(pp=>{
+      pp.questions.forEach(qq=>{
+        if(qq.q === qtitle) qObj = qq;
+      });
+    });
+  }
+  if(!qObj) return;
+
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    const text = o.innerText.replace(/^[A-Z]\s*/,'').trim();
+    if(text === qObj.a){
+      o.classList.add('correct');
+    } else {
+      if(!o.classList.contains('wrong')) {
+        // slightly dim others
+        o.style.opacity = '0.9';
+      }
+    }
+  });
+}
+
+/* helper to extract answer text from element (fallback) */
+function getAnswerTextFromElement(el){
+  return el.innerText.replace(/^[A-Z]\s*/,'').trim();
+}
+
+/* INIT */
+initYears();
+
+</script>
+</body>
+</html>

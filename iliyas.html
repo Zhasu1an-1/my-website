@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ілияс Жансүгіров — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter:blur(6px) saturate(110%);
+  }
+  header{
+    display:flex;align-items:center;gap:18px;margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{margin:0;font-size:24px;font-weight:700;letter-spacing:0.2px;}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;min-width:220px;
+    background: linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    width:100%;padding:10px 12px;margin-bottom:10px;border-radius:10px;
+    background:transparent;border:1px solid transparent;
+    cursor:pointer;text-align:left;font-weight:600;color:var(--accent-dark);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+  }
+  .year-btn:hover{transform:translateX(6px)}
+  .year-btn.active{
+    background:linear-gradient(90deg,rgba(176,122,42,0.12),rgba(176,122,42,0.05));
+    box-shadow:0 8px 20px rgba(122,77,23,0.07);
+    border-color:rgba(122,77,23,0.08);
+  }
+
+  .panel{
+    flex:1;min-width:300px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition:transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{transform:translateY(0);opacity:1}
+  .period-desc.leave{transform:translateY(8px);opacity:0}
+
+  .quiz{margin-top:18px;display:grid;gap:12px}
+  .qcard{
+    background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;
+    border:1px solid rgba(122,77,23,0.05);
+    box-shadow:0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);
+    background:transparent;font-weight:500;
+    transition:transform .12s,box-shadow .12s,background .12s;
+  }
+  .opt:hover{transform:translateX(6px)}
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;
+    border:2px solid rgba(0,0,0,0.06);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:var(--accent-dark);
+  }
+  .opt.correct{
+    background:linear-gradient(90deg,rgba(196,230,192,0.25),rgba(196,230,192,0.12));
+    border-color:rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background:linear-gradient(90deg,rgba(255,217,217,0.22),rgba(255,230,230,0.08));
+    border-color:rgba(180,30,30,0.08);
+  }
+  .feedback{margin-top:8px;font-size:13px;height:18px}
+  .meta{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+  @media(max-width:880px){.timeline{flex-direction:column}.years{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="avatar">ІЖ</div>
+  <div>
+    <h1>Ілияс Жансүгіров — Тұлға беті</h1>
+    <p class="lead">Кезеңдер, толық мәтін және интерактив тест — бәрі бір жерде.</p>
+  </div>
+</header>
+
+<section class="timeline">
+  <aside class="years" id="yearsList"></aside>
+
+  <main class="panel" id="panel">
+    <div class="period-title">
+      <h2 id="periodTitle">Кезең таңдаңыз</h2>
+      <div id="periodRange" style="color:#6b5a4a;font-size:13px;">1894 — 1938</div>
+    </div>
+
+    <div id="periodDesc" class="period-desc">
+      Сол жақтан кезең таңдаңыз — мәтін мен сұрақтар пайда болады.
+    </div>
+
+    <div id="quizArea" class="quiz"></div>
+
+    <div class="meta">
+      <div>Дерек: тарихи-танымдық мазмұн</div>
+      <strong style="color:var(--accent-dark)">Интерактив</strong>
+    </div>
+  </main>
+</section>
+</div>
+
+<script>
+/* ================== DATA ================== */
+const periods = [
+{
+  id:1, range:"1894–1910",
+  title:"Балалық және алғашқы білім жолы (1894–1910)",
+  text:`Ілияс Жансүгіров 1894 жылы Жетісу өңірінде дүниеге келді. Балалық шағы қазақтың дәстүрлі ауылдық ортасында өтті. Ата-анасынан, ауыл ақсақалдары мен жыршыларынан ауыз әдебиетін, жырларды естіп өсті. Бойына өнер мен сөзге құрмет осы кезеңде қалыптасты. Алғашында ауыл молдасынан оқып, кейін сауатын кеңейтуге ұмтылды. Сол жылдары ол табиғат, ел өмірі, көшпелі тіршілік туралы алғашқы әсерлерді жинақтап, кейінгі шығармашылығында кеңінен пайдаланды. Қазақ руханияты мен сөз өнеріне деген қызығушылық дәл осы жастық кезеңде бастау алды.`,
+  questions:[
+    { q:"Ілияс қай жылы туған?", options:["1894","1905","1880","1914"], a:"1894" },
+    { q:"Ол бастапқы білімді қайдан алды?", options:["Ауыл молдасынан","Шетел лицейінен","Қалалық университеттен","Техникалық институттан"], a:"Ауыл молдасынан" },
+    { q:"Бұл кезең оның шығармашылығына не берді?", options:["Халықтық рух пен алғашқы әсерлер","Тек әскери дайындық","Тек экономикалық зерттеу","Тек саяхат қызығы"], a:"Халықтық рух пен алғашқы әсерлер" }
+  ]
+},
+{
+  id:2, range:"1910–1916",
+  title:"Жастық ізденіс және әлемге көзқарас қалыптасуы (1910–1916)",
+  text:`Бұл кезеңде Ілияс арнаулы білім алуға ұмтылды, оқуын тереңдетіп, әлеуметтік мәселелерге назар аударды. Ол әдебиетке жүйелі түрде ден қойып, қазақ поэзиясында жаңа бейнелерді іздей бастады. Қоғамдағы өзгерістерді, халықтың мұң-мұқтажын түсініп, ел тағдырына алаңдайтын сұрақтарды ой елегінен өткізді. Замандас жастармен пікір алмасу оның көзқарасын кеңейтті. Осы жылдары Ілиястың ой жүйесі, тілдік шеберлігі мен күрделі образ жасау қабілеті қалыптасты. Ол қазақ сөз өнерін жаңа бағытта дамытуға дайын рухани негіз жасады.`,
+  questions:[
+    { q:"Бұл кезеңде Ілияс немен айналысты?", options:["Білімін тереңдетіп, ізденумен","Тек мал бағумен","Тек мерекелер ұйымдастыруымен","Тек спорт жаттығуларымен"], a:"Білімін тереңдетіп, ізденумен" },
+    { q:"Көзқарасының кеңеюіне не әсер етті?", options:["Замандастарымен пікір алмасу","Тек теледидар көру","Тек техникалық сабақ","Тек ойын-сауық"], a:"Замандастарымен пікір алмасу" },
+    { q:"Осы жылдары Ілияста не қалыптасты?", options:["Тілдік шеберлік және күрделі образ жасау қабілеті","Тек музыкалық топ","Тек спорт шеберлігі","Тек аспаздық мектеп"], a:"Тілдік шеберлік және күрделі образ жасау қабілеті" }
+  ]
+},
+{
+  id:3, range:"1916–1920",
+  title:"Әдеби белсенділік және қоғамдық көзқарас (1916–1920)",
+  text:`1916 жылдардан бастап Ілияс ел өміріндегі өзгерістерге белсене араласты. Ол поэзияда әлеуметтік мәселелерді қозғап, халықтың тағдырын жырлай бастады. Күрделі тарихи ахуал оның дүниетанымын шыңдап, шығармаларына азаматтық үн берді. Осы жылдары ол елдің ауыртпалығын, әділет пен теңдік мәселелерін шығармалардың өзегіне айналдырды. Ілияс қазақ әдебиетін тек лирикалық емес, қоғамдық ой мен азаматтық пікір қалыптастыру алаңына айналдыруға үлес қосты. Оның өлеңдері оқырманға ой салуды және қоғамдық жауапкершілік сезімін арттыруды көздеді.`,
+  questions:[
+    { q:"1916–1920 жылдары Ілияс шығармашылығы қандай болды?", options:["Әлеуметтік және азаматтық бағытта","Тек табиғат лирикасымен","Тек ермек ретінде","Тек дене шынықтыру журналымен"], a:"Әлеуметтік және азаматтық бағытта" },
+    { q:"Ол шығармаларында не қозғады?", options:["Халық тағдырын және әділет мәселелерін","Тек сән үлгілерін","Тек аспаздық кеңестер","Тек ғылыми формулаларды"], a:"Халық тағдырын және әділет мәселелерін" },
+    { q:"Бұл кезең әдебиетке не қосты?", options:["Қоғамдық ойды күшейтті","Жай ғана көңіл-күй берді","Өнерді әлсіретті","Спорт жаңғыртты"], a:"Қоғамдық ойды күшейтті" }
+  ]
+},
+{
+  id:4, range:"1920–1927",
+  title:"Шығармашылық жетілу және жанр кеңеюі (1920–1927)",
+  text:`1920-жылдар Ілиястың жазушылық қуаты кең өрістеген уақыт болды. Ол поэзия, очерк, публицистика және драматургия саласында қарқынды еңбек етті. Осы кезеңде жаңа ойларды, жаңа жанрлық шешімдерді енгізіп, қазақ әдебиетінің стилдік байлығын арттырды. Ол тілдің көркемдігін тереңдетіп, образдық ойлаудың биігін көрсетті. Сонымен қатар, Ілияс әдебиет арқылы қоғамдағы білім, мәдениет, еңбек және жаңару идеяларын насихаттады. Бұл жылдары жазылған туындылар ұлттық әдебиетті сапалық жаңа деңгейге көтерді.`,
+  questions:[
+    { q:"Бұл кезеңде Ілияс қандай жанрларда еңбек етті?", options:["Поэзия, публицистика, очерк және драма","Тек кино қою","Тек би","Тек цирк өнері"], a:"Поэзия, публицистика, очерк және драма" },
+    { q:"Ол әдебиетке не қосты?", options:["Стилдік байлық пен жанр жаңартуын","Тек техникалық есеп","Тек ән айтуды","Тек мал шарушылығын"], a:"Стилдік байлық пен жанр жаңартуын" },
+    { q:"Оның мақсаттарының бірі?", options:["Қоғамдық мәдени даму мен білімді насихаттау","Тек той ұйымдастыру","Тек ойын-сауық құру","Тек спорт секциясы ашу"], a:"Қоғамдық мәдени даму мен білімді насихаттау" }
+  ]
+},
+{
+  id:5, range:"1927–1932",
+  title:"Ұлттық рухты көтеру және эпикалық деңгей (1927–1932)",
+  text:`Бұл жылдары Ілияс поэзияны үлкен эпикалық тыныспен жандандыра түсті. Ол халық тарихы, елдік рух, ұлт болашағы туралы кең көлемде жырлады. Қазақ әдебиетінде отаншылдық сарын күшейіп, Ілиястың шығармалары жас буынға жігер, рух және жауапкершілік сезімін ұялатты. Сондай-ақ, ол тілдің бейнелілік мүмкіндігін барынша ашуға тырысты, ірі көркем образдар мен ауқымды сарындарды шеберлікпен үйлестірді. Бұл кезең оның ақындық қуатын толық танытып, ұлттық әдебиеттің көркемдік деңгейін биіктетті.`,
+  questions:[
+    { q:"Бұл кезеңде шығармалар қандай сипат алды?", options:["Эпикалық және рухани биік","Тек қысқа хабарлама","Тек нота дәптері","Тек спорт шолуы"], a:"Эпикалық және рухани биік" },
+    { q:"Негізгі тақырып қандай?", options:["Ұлт тарихы мен елдік рух","Тек аспаздық өнер","Тек техника","Тек туризм"], a:"Ұлт тарихы мен елдік рух" },
+    { q:"Бұл кезең әдебиетке не берді?", options:["Көркемдік биіктеу мен ұлттық қуатты күшейту","Тек ойын деңгейін","Тек әуесқой ноталарды","Тек картиналар көрмесін"], a:"Көркемдік биіктеу мен ұлттық қуатты күшейту" }
+  ]
+},
+{
+  id:6, range:"1932–1937",
+  title:"Қиындықтар, сын және рухани табандылық (1932–1937)",
+  text:`Кеңестік кезеңдегі идеологиялық талаптар күшейген тұста Ілиястың шығармашылығы мен көзқарасына қысымдар болды. Кейбір жазбалары сынға алынып, оған шығармашылық еркіндікті шектеу байқалды. Соған қарамастан, ол ұлт рухын, адамдық адалдық пен әділдік мәселесін үздіксіз көтерді. Оның әдеби тілі осы жылдары да қуатты, бейнелі әрі шынайылығымен ерекшеленді. Ілиястың рухани табандылығы кейінгі ұрпаққа үлгі болып қалды. Ол әдебиетті тек әсем сөз емес, халықтық ой мен жауапкершілік алаңы ретінде дамыту идеясын сақтап қалды.`,
+  questions:[
+    { q:"1932–1937 жылдары не байқалды?", options:["Идеологиялық қысымдар күшейді","Толық еркіндік болды","Тек туризм дамыды","Барлық әдебиет жабылды"], a:"Идеологиялық қысымдар күшейді" },
+    { q:"Ілияс неге адал болды?", options:["Ұлт рухына және әділдік идеясына","Тек сән индустриясына","Тек телевизияға","Тек фармацевтикаға"], a:"Ұлт рухына және әділдік идеясына" },
+    { q:"Ол әдебиетті қалай түсінді?", options:["Халықтық ой мен жауапкершілік алаңы ретінде","Әркімге ермек ретінде","Тек ойын залы ретінде","Жай ғана хобби ретінде"], a:"Халықтық ой мен жауапкершілік алаңы ретінде" }
+  ]
+},
+{
+  id:7, range:"1937–1938",
+  title:"Соңғы жылдар және тарихи бағалау (1937–1938)",
+  text:`Ілияс Жансүгіровтің соңғы жылдары тарихи оқиғалармен күрделі тұспа-тұс келді. Саяси қудалаулар мен қуғындар ел зиялыларына ауыр тиді, сол қатарда Ілияс та қилы кезеңді бастан кешкен тұлғалардың бірі болды. Дегенмен, оның әдеби мұрасы жойылмады — поэзиясы, публицистикалық жазбалары, көркем ойы кейінгі ұрпаққа өтіп, қайта зерттеле бастады. Бүгінгі күні Ілияс еңбегі ұлттық мәдениеттің дамуына қосылған аса маңызды үлес ретінде бағаланады. Оның шығармалары тіл қуатын, елдік сананы және рухани биіктікті сақтап қалуға қызмет етеді.`,
+  questions:[
+    { q:"Соңғы жылдардың тарихи сипаты қандай?", options:["Қуғын-сүргін және саяси ауыр кезең","Тек мерекелік шеру","Тек демалыс жылдары","Толық тыныштық"], a:"Қуғын-сүргін және саяси ауыр кезең" },
+    { q:"Ілиястың мұрасы қандай бағалануда?", options:["Ұлттық мәдениетке қосылған маңызды үлес","Мүлдем бағаланбайды","Тек спорт саласында","Тек сән өнерінде"], a:"Ұлттық мәдениетке қосылған маңызды үлес" },
+    { q:"Шығармалары нені сақтап қалды?", options:["Тіл қуатын және елдік рухты","Тек кино сюжеттерін","Тек аспаздық дерек","Тек құрылыс сметасын"], a:"Тіл қуатын және елдік рухты" }
+  ]
+}
+];
+
+/* ================== RENDER / INTERACTION ================== */
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function init(){
+  periods.forEach(p=>{
+    const btn=document.createElement('button');
+    btn.className='year-btn';
+    btn.innerText=p.range;
+    btn.dataset.id=p.id;
+    btn.onclick=()=>selectPeriod(p.id);
+    yearsList.appendChild(btn);
+  });
+  selectPeriod(periods[0].id);
+}
+
+function selectPeriod(id){
+  if(activeId===id) return;
+  activeId=id;
+
+  document.querySelectorAll('.year-btn')
+    .forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===id));
+
+  const p = periods.find(x=>x.id===id);
+
+  panelTitle.innerText=p.title;
+  panelRange.innerText=p.range;
+  panelDesc.innerText=p.text;
+  renderQuiz(p);
+}
+
+function renderQuiz(p){
+  quizArea.innerHTML="";
+  p.questions.forEach((qObj,qi)=>{
+    const card=document.createElement('div');
+    card.className='qcard';
+
+    const qtitle=document.createElement('div');
+    qtitle.className='qtitle';
+    qtitle.innerText=(qi+1)+". "+qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap=document.createElement('div');
+    optsWrap.className='opts';
+
+    const opts=qObj.options.map(o=>({text:o,correct:o===qObj.a}));
+    shuffle(opts);
+
+    opts.forEach((o,idx)=>{
+      const btn=document.createElement('button');
+      btn.className='opt';
+      btn.innerHTML=`<span class="dot">${String.fromCharCode(65+idx)}</span><span>${o.text}</span>`;
+      btn.dataset.correct=o.correct?"1":"0";
+      btn.onclick=()=>handleAnswer(btn);
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+
+    const fb=document.createElement('div');
+    fb.className='feedback';
+    card.appendChild(fb);
+
+    quizArea.appendChild(card);
+  });
+}
+
+function handleAnswer(btn){
+  const card=btn.closest('.qcard');
+  if(card.dataset.done) return;
+  card.dataset.done="1";
+
+  const correct=btn.dataset.correct==="1";
+  const fb=card.querySelector('.feedback');
+
+  const all=card.querySelectorAll('.opt');
+  all.forEach(o=>o.style.pointerEvents="none");
+
+  if(correct){
+    btn.classList.add('correct');
+    fb.innerText="Дұрыс!";
+  } else {
+    btn.classList.add('wrong');
+    fb.innerText="Қате. Дұрыс жауап белгіленді.";
+    all.forEach(o=>{
+      if(o.dataset.correct==="1") o.classList.add('correct');
+    });
+  }
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Шәкәрім Құдайбердіұлы — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== BASIC & THEME ========== */
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{
+    margin:0;font-size:24px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* ========== TIMELINE ========== */
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;
+    min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:10px 12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .year-btn:hover{ transform:translateX(6px) }
+  .year-btn.active{
+    background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));
+    box-shadow: 0 8px 20px rgba(122,77,23,0.07);
+    border-color: rgba(122,77,23,0.08);
+  }
+
+  /* ========== CONTENT PANEL ========== */
+  .panel{
+    flex:1;
+    min-width:300px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .panel .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition: transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .period-desc.leave{
+    transform: translateY(8px);
+    opacity:0;
+  }
+
+  /* ========== TEST CARDS ========== */
+  .quiz{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+  .qcard{
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);
+    box-shadow: 0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;
+    background:transparent;font-weight:500;
+  }
+  .opt:hover{ transform: translateX(6px) }
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  }
+  .opt.correct{
+    background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));
+    border-color: rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));
+    border-color: rgba(180,30,30,0.08);
+    opacity:0.95;
+  }
+  .feedback{
+    margin-top:8px;font-size:13px;height:18px;transition:opacity .14s;
+  }
+
+  /* ========== FOOTER / META ========== */
+  .meta{
+    margin-top:18px;color:var(--muted);font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .timeline{flex-direction:column}
+    .years{width:100%}
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="avatar">ШҚ</div>
+      <div>
+        <h1>Шәкәрім Құдайбердіұлы — Тұлға беті</h1>
+        <p class="lead">Өмір кезеңдері, толық мәтіндер және әр кезеңге 3 сұрақ — интерактив форматта.</p>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <aside class="years" id="yearsList" aria-label="Жылдар тізімі"></aside>
+
+      <main class="panel" id="panel" aria-live="polite">
+        <div class="period-title">
+          <h2 id="periodTitle">Кезеңді таңдаңыз</h2>
+          <div style="color:var(--muted);font-size:13px" id="periodRange">1858 — 1931</div>
+        </div>
+
+        <div id="periodDesc" class="period-desc">
+          Сол жақтан бір кезеңді таңдаңыз. Әр кезеңде көлемді түсініктеме мен шағын тест бар.
+        </div>
+
+        <div id="quizArea" class="quiz" aria-live="polite"></div>
+
+        <div class="meta">
+          <div>Тарихи деректер: оқу мақсатына арналған баяндама үлгісі</div>
+          <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+
+<script>
+const periods = [
+  {
+    id:1, range:"1858–1870",
+    title:"Балалық шағы және алғашқы тәрбиесі (1858–1870)",
+    text:"Шәкәрім Құдайбердіұлы 1858 жылы Шыңғыс тауының баурайындағы қазақ елінде дүниеге келді. Балалық шағы үлкен дәстүрлі ортада өтті, онда ол қазақы салт-сананы, шежіре, мақал-мәтелдер мен шындықты сөз ету мәдениетін бойына сіңірді. Оның әкесі Құдайберді Абай әулетінің өкілі болғандықтан, Шәкәрім жастайынан сауат ашып, тәрбиелі ортада өсті. Ол жастай ауыл қарттарының әңгімелерін тыңдап, халық ауыз әдебиетінен нәр алды. Бала кезінде алған осы рухани ықпалдар болашақ дүниетанымына негіз болып, оның өмір бойы адамгершілік пен әділдікті іздеуіне түрткі болды.",
+    questions:[
+      { q:"Шәкәрім қай жылы дүниеге келген?", options:["1858","1867","1849","1875"], a:"1858"},
+      { q:"Оның балалық шағы қандай ортада өтті?", options:["Дәстүрлі қазақ мәдени ортасында","Қаладағы зауыт ауданында","Шет ел интернатында","Тек әскери мектепте"], a:"Дәстүрлі қазақ мәдени ортасында"},
+      { q:"Балалық шағында нені көп естіді?", options:["Халық ауыз әдебиеті мен ақсақалдар әңгімелерін","Тек әскери бұйрықтарды","Тек цирк өнерін","Тек радио жаңалықтарын"], a:"Халық ауыз әдебиеті мен ақсақалдар әңгімелерін"}
+    ]
+  },
+
+  {
+    id:2,
+    range:"1870–1885",
+    title:"Абай ықпалы және жастай білім алуы (1870–1885)",
+    text:"Шәкәрім жастайынан өзінің жақын ағайыны Абай Құнанбайұлының үлкен тәрбиесін көрді. Абайдың әдебиетке, адам мінезін тануға, ғылым мен білімге деген көзқарасы Шәкәрімге терең әсер етті. Осы жылдары ол араб, парсы және шығыс классиктерінің шығармаларын зерделеп, шариғат, этика, адам тәрбиесі туралы көптеген еңбектердің мәнін түсіне бастады. Сонымен бірге Шәкәрім орыс тілін үйреніп, Еуропалық ойшылдардың идеяларын таныды. Бұл кезеңде ол әдебиеттің адам тәрбиелеу құралы екенін түсініп, болашақ шығармашылық бағыттың алғашқы негіздерін қалаған жылдар болды.",
+    questions:[
+      { q:"Бұл кезеңде Шәкәрім кімнің ықпалында болды?", options:["Абай Құнанбайұлы","Пушкин","Жамбыл Жабаев","Томас Эдисон"], a:"Aбай Құнанбайұлы"},
+      { q:"Ол қандай тілдерді үйренді?", options:["Араб, парсы және орыс тілдері","Тек латын тілі","Тек жапон тілі","Тек грек тілі"], a:"Араб, парсы және орыс тілдері"},
+      { q:"Бұл кезеңнің басты маңызы қандай?", options:["Шығармашылық дүниетанымының қалыптасуы","Тек сауда жасауды үйрену","Аңшылық кәсібін бастау","Әскери дайындықта болуы"], a:"Шығармашылық дүниетанымының қалыптасуы"}
+    ]
+  },
+
+  {
+    id:3,
+    range:"1885–1898",
+    title:"Шығармашылық ізденіс және ақындық дамуы (1885–1898)",
+    text:"Осы кезеңде Шәкәрім өзінің ақындық қуатын шыңдай бастады. Ол поэтикалық шығармаларға философиялық ойды енгізіп, әдебиетті терең ой мен адамгершілік жолын көрсетуге арналған құрал ретінде қолданды. Шәкәрім халықтың тұрмысын, адам мінезіндегі адалдық пен әділеттілік мәселелерін басты тақырыптың бірі етті. Бұл жылдары оның шығармалары Абай дәстүрімен сабақтаса отырып, өзіне тән тереңдік пен даналыққа ие болды. Ол бұл кезеңде қоғамдық ойға әсер етуді, халықты рухани жетілдіруді және білімнің адам өміріндегі маңызын дәріптеуді мақсат етті.",
+    questions:[
+      { q:"Бұл кезеңде Шәкәрім немен айналысты?", options:["Ақындық пен шығармашылық дамумен","Тек ауыл шаруашылығымен","Тек спортпен","Тек аспаздықпен"], a:"Ақындық пен шығармашылық дамумен"},
+      { q:"Оның өлеңдерінде не маңызды орын алды?", options:["Адамгершілік пен әділеттілік мәселелері","Авиация","Тек юмор","Сауда бағалары"], a:"Адамгершілік пен әділеттілік мәселелері"},
+      { q:"Ол әдебиетті қалай қабылдады?", options:["Рухани тәрбие мен ой беретін құрал ретінде","Тек табыс табатын сала","Жеңіл ойын","Уақыт өлтіру"], a:"Рухани тәрбие мен ой беретін құрал ретінде"}
+    ]
+  },
+
+  {
+    id:4,
+    range:"1898–1905",
+    title:"Қоғамдық ой және ағартушылық қызметі (1898–1905)",
+    text:"Шәкәрім бұл кезеңде әдебиеттен бөлек, қоғамдық көзқарастарды ашық айтқан тұлғаға айналды. Ол қоғамдағы әділетсіздіктерді, білімнің жеткіліксіздігін, халықтың оқу деңгейінің төмендігін өткір мәселе ретінде көтерді. Осы мақсатта ол мақалалар, поэмалар, ойтолғақтар жазып, халықты білім алуға, пайымды болуға шақырды. Қоғамдық өзгерістердің түбірі адам мінезін түзету мен ойды жетілдіруде жатыр деп білді. Бұл кезеңде Шәкәрім халықты оятуға бағытталған ағартушылық қызметтің алдыңғы қатарында жүріп, қазақ қоғамының рухани дамуына еңбек сіңірді.",
+    questions:[
+      { q:"Бұл кезеңде Шәкәрім неге көп көңіл бөлді?", options:["Қоғамдық әділетсіздіктер мен ағартушылыққа","Тек шоу-бизнеске","Әуе саяхаттарына","Кино өндірісіне"], a:"Қоғамдық әділетсіздіктер мен ағартушылыққа"},
+      { q:"Ол халықты қандай бағытқа шақырды?", options:["Білім алуға және ойды жетілдіруге","Көбірек ақша табуға","Жай ғана мереке тойлауға","Тек ойын-сауыққа"], a:"Білім алуға және ойды жетілдіруге"},
+      { q:"Шәкәрім өзгерістердің негізін неден көрді?", options:["Адам мінезін түзетуден","Тек саудадан","Жаңа ойындардан","Киім стилінен"], a:"Адам мінезін түзетуден"}
+    ]
+  },
+
+  {
+    id:5,
+    range:"1905–1912",
+    title:"Меккеге сапар және діни-философиялық ізденіс (1905–1912)",
+    text:"1905–1906 жылдары Шәкәрім қажылыққа барып, Мекке мен Стамбұлда ислам ілімін, руханият пен адамдық борыш мәселелерін тереңдей зерттеді. Ол бұл сапардан кейін дүниетанымдық деңгейде жаңарып, адам өмірінің мәнін, адам һәм ар диалектикасын тереңірек ойлауға бет алды. Сондай-ақ Түркі, араб және басқа мұсылман өркениеттеріндегі әдеби мұраларды зерттеп, халықтың діни түсінігін жаңғыртуға тырысты. Бұл сапар оның шығармашылығындағы «ар», «ұждан», «адами жол» сияқты тақырыптардың жүйелі дамуына әсер етті.",
+    questions:[
+      { q:"Шәкәрім бұл кезеңде қайда барды?", options:["Меккеге қажылыққа","Парижге демалысқа","Қытайға саудаға","Америкаға білім алуға"], a:"Меккеге қажылыққа"},
+      { q:"Сапар оның ойына қалай әсер етті?", options:["Адам мен ар мәселелерін терең ойлауға жетеледі","Тек демалу болды","Тек сәнді киім алды","Тек спортқа қызықты"], a:"Адам мен ар мәселелерін терең ойлауға жетеледі"},
+      { q:"Ол қандай өркениет мұраларын зерттеді?", options:["Түркі, араб және мұсылман әдеби мұраларын","Тек ежелгі ацтек мұраларын","Тек ғарыш туризмін","Тек цирк өнерін"], a:"Түркі, араб және мұсылман әдеби мұраларын"}
+    ]
+  },
+
+  {
+    id:6,
+    range:"1912–1917",
+    title:"«Үш анық» және адамдық ілімнің қалыптасуы (1912–1917)",
+    text:"Шәкәрім шығармашылығының шарықтау кезеңі – «Үш анық» атты философиялық еңбегімен ерекшеленеді. Бұл кітапта ол адам жаратылысы, ар ілімі, ұждан жауапкершілігі және адам өмірінің мәні жөнінде терең жүйелі ойлар айтты. Еңбек дін, ғылым және адам қоғамын салыстырмалы түрде түсіндіреді. Шәкәрім адамдық жолды бір адамның ғана емес, тұтас ұлт пен адамзаттың өркендеу шарты деп білді. Осы жылдары ол ақыл, иман және ғылым үндестігін өмірлік көзқарасқа айналдырды.",
+    questions:[
+      { q:"Бұл кезеңнің басты еңбегі қайсы?", options:["«Үш анық»","«Абай жолы»","«Манас»","«Қобыланды»"], a:"«Үш анық»"},
+      { q:"Онда қандай мәселе талданды?", options:["Адамдық жол, ар, ұждан","Тек сауда пайдасы","Тек балық аулау","Тек ойын нәтижелері"], a:"Адамдық жол, ар, ұждан"},
+      { q:"Шәкәрім ғылымды қалай қарастырды?", options:["Иман және ақылмен бірге үйлесуі тиіс деді","Тек ақшаның құралы деді","Қажет емес деді","Тек күнделікті әуесқой іс деді"], a:"Иман және ақылмен бірге үйлесуі тиіс деді"}
+    ]
+  },
+
+  {
+    id:7,
+    range:"1917–1930",
+    title:"Кеңес дәуірі және оқшау өмір сүрген жылдар (1917–1930)",
+    text:"Қазақстанда Кеңес билігі орнағаннан кейін Шәкәрім қоғамда болып жатқан саяси өзгерістермен келісе бермеді. Оның адамдық еркіндік, ар және рухани жауапкершілік идеялары жаңа жүйенің кей сөздерімен үйлесе қоймады. Сол себепті ол көпшілік назарынан шеттетіліп, Шақпақ тауы маңында оңашада өмір сүрді. Бұл жылдары Шәкәрім шығармашылықтан қол үзген жоқ: ол өлеңдер, поэмалар, қоғамдық ой туралы еңбектер жазуды жалғастырды. Қиындықтарға қарамастан ол адамдық құндылықтың жоғалмауына күш салды.",
+    questions:[
+      { q:"Кеңес билігі келгенде Шәкәрім неге барды?", options:["Оқшау өмір сүруге","Саяси қызмет атқаруға","Тек саяхатқа","Кино саласына"], a:"Оқшау өмір сүруге"},
+      { q:"Ол не жазуды жалғастырды?", options:["Өлеңдер мен философиялық еңбектерді","Тек география карталарын","Тек спорт бағдарламаларын","Тек ас мәзірін"], a:"Өлеңдер мен философиялық еңбектерді"},
+      { q:"Ол қандай құндылықтың жойылмауына күш салды?", options:["Адамдық құндылық","Тек сән үлгілері","Ауа райы болжамы","Көлік жөндеу"], a:"Адамдық құндылық"}
+    ]
+  },
+
+  {
+    id:8,
+    range:"Мұра және қазіргі бағалануы",
+    title:"Мұрасының мәні және ұрпаққа үлгісі",
+    text:"Шәкәрім Құдайбердіұлының мұрасы – қазақ руханиятының ең биік шыңдарының бірі. Ол өмір бойы адам болмысы, ар-ұждан, адамдық жол, иман мен ғылым бірлігі туралы нақты, терең пікір қалыптастырды. Оның шығармалары бүгінде мектептерде, жоғары оқу орындарында, ғылыми еңбектерде зерттеледі. Шәкәрімнің адамдық ізгілікке шақырған ойлары қазіргі ұрпақты тәрбиелеуге, тұлғалық дамуға, ұлттық мәдениет пен имандылықты түсінуге бағыт береді. Бұл мұра қоғам дамуының рухани беталысын айқындайтын маңызды құндылық болып қала береді.",
+    questions:[
+      { q:"Шәкәрім мұрасының негізгі өзегі?", options:["Адамдық жол, ар-ұждан, рухани тәрбие","Тек спорт жеңістері","Тек өнер табыстары","Тек демалыс өмірі"], a:"Адамдық жол, ар-ұждан, рухани тәрбие"},
+      { q:"Оның еңбектері қайда оқытылады?", options:["Мектептерде, университеттерде және ғылымда","Тек шоубизде","Тек стадионда","Тек ойын залдарында"], a:"Мектептерде, университеттерде және ғылымда"},
+      { q:"Шәкәрім ойлары неге үлгі?", options:["Ұрпақ тәрбиесі мен рухани дамуға","Тек саяхат маршрутына","Тек жаңа трендке","Тек киім сәніне"], a:"Ұрпақ тәрбиесі мен рухани дамуға"}
+    ]
+  }
+];
+
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function initYears(){
+  periods.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.innerText = p.range;
+    btn.setAttribute('data-id', p.id);
+    btn.addEventListener('click', ()=> selectPeriod(p.id));
+    yearsList.appendChild(btn);
+  });
+  selectPeriod(periods[0].id);
+}
+
+function selectPeriod(id){
+  if(activeId === id) return;
+  activeId = id;
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.getAttribute('data-id'))===id);
+  });
+
+  const p = periods.find(x=>x.id===id);
+  if(!p) return;
+
+  panelTitle.style.opacity = 0;
+  panelDesc.classList.remove('enter');
+  setTimeout(()=>{
+    panelTitle.innerText = p.title;
+    panelRange.innerText = p.range;
+    panelDesc.innerText = p.text;
+    panelTitle.style.opacity = 1;
+    panelDesc.classList.add('enter');
+  },160);
+
+  renderQuiz(p);
+}
+
+function renderQuiz(p){
+  quizArea.innerHTML = '';
+  p.questions.forEach((qObj, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const qtitle = document.createElement('div');
+    qtitle.className = 'qtitle';
+    qtitle.innerText = (qi+1) + '. ' + qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'opts';
+    const opts = qObj.options.map(optText => ({text:optText, correct: optText === qObj.a}));
+    shuffleArray(opts);
+
+    opts.forEach((opt, idx)=>{
+      const optBtn = document.createElement('button');
+      optBtn.className = 'opt';
+      optBtn.type = 'button';
+      optBtn.innerHTML = `<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;
+      optBtn.dataset.correct = opt.correct ? '1' : '0';
+      optBtn.addEventListener('click', ()=>{
+        handleAnswer(optBtn, opt.correct);
+      });
+      optsWrap.appendChild(optBtn);
+    });
+
+    card.appendChild(optsWrap);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.setAttribute('aria-live','polite');
+    card.appendChild(feedback);
+
+    quizArea.appendChild(card);
+  });
+}
+
+function handleAnswer(button, correct){
+  const card = button.closest('.qcard');
+  if(card.dataset.answered) return;
+  card.dataset.answered = '1';
+
+  card.querySelectorAll('.opt').forEach(o=>{
+    o.style.pointerEvents = 'none';
+  });
+
+  if(correct){
+    button.classList.add('correct');
+    showFeedback(card, 'Дұрыс — өте жақсы!');
+  } else {
+    button.classList.add('wrong');
+    showFeedback(card, 'Қате. Дұрыс жауап көрсетілді.');
+    revealCorrect(card);
+  }
+}
+
+function showFeedback(card, text){
+  card.querySelector('.feedback').innerText = text;
+}
+
+function revealCorrect(card){
+  card.querySelectorAll('.opt').forEach(o=>{
+    if(o.dataset.correct === '1'){
+      o.classList.add('correct');
+    } else {
+      o.style.opacity = '0.8';
+    }
+  });
+}
+
+initYears();
+</script>
+
+</body>
+</html>

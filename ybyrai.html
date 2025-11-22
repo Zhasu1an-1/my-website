@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ыбырай Алтынсарин — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== BASIC & THEME ========== */
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{
+    margin:0;font-size:24px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* ========== TIMELINE ========== */
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;
+    min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:10px 12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .year-btn:hover{ transform:translateX(6px) }
+  .year-btn.active{
+    background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));
+    box-shadow: 0 8px 20px rgba(122,77,23,0.07);
+    border-color: rgba(122,77,23,0.08);
+  }
+
+  /* ========== CONTENT PANEL ========== */
+  .panel{
+    flex:1;
+    min-width:300px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .panel .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition: transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .period-desc.leave{
+    transform: translateY(8px);
+    opacity:0;
+  }
+
+  /* ========== TEST CARDS ========== */
+  .quiz{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+  .qcard{
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);
+    box-shadow: 0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;
+    background:transparent;font-weight:500;
+  }
+  .opt:hover{ transform: translateX(6px) }
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  }
+  .opt.correct{
+    background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));
+    border-color: rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));
+    border-color: rgba(180,30,30,0.08);
+    opacity:0.95;
+  }
+  .feedback{
+    margin-top:8px;font-size:13px;height:18px;transition:opacity .14s;
+  }
+
+  /* ========== FOOTER / META ========== */
+  .meta{
+    margin-top:18px;color:var(--muted);font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .timeline{flex-direction:column}
+    .years{width:100%}
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="avatar">ЫА</div>
+      <div>
+        <h1>Ыбырай Алтынсарин — Тұлға беті</h1>
+        <p class="lead">Өмір кезеңдері, толық мәтіндер және әр кезеңге 3 сұрақ — интерактив форматта.</p>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <aside class="years" id="yearsList" aria-label="Жылдар тізімі"></aside>
+
+      <main class="panel" id="panel" aria-live="polite">
+        <div class="period-title">
+          <h2 id="periodTitle">Кезеңді таңдаңыз</h2>
+          <div style="color:var(--muted);font-size:13px" id="periodRange">1841 — 1889</div>
+        </div>
+
+        <div id="periodDesc" class="period-desc">
+          Сол жақтан бір кезеңді таңдаңыз. Әр кезеңде көлемді түсініктеме мен 3 сұрақ бар.
+        </div>
+
+        <div id="quizArea" class="quiz" aria-live="polite"></div>
+
+        <div class="meta">
+          <div>Дерек көзі: тарихи шолу (оқытуға арналған үлгі)</div>
+          <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+<script>
+/* ========= DATA: ПЕРИОДТАР, МӘТІН, СҰРАҚТАР ========= */
+const periods = [
+  {
+    id:1, range:"1841–1852",
+    title:"Балалық және жан-жақты тәрбиеленуі (1841–1852)",
+    text: "Ыбырай Алтынсарин 1841 жылы Торғай өңірінде дүниеге келіп, балалық шағын дәстүрлі қазақ ортасында өткізді. Ол жастайынан әулеттік және ауылдық тәрбиеге бағынды: ата-бабалардан, ағайыннан, ауыл молдаларынан бастапқы білім алды. Осы жылдарда Ыбырайдың бойына ауыл өмірінің қарапайым да күрделі жақтары сіңді — мал бағу, дала дәстүрлері, халықтың әдет-ғұрыптары мен салт-санасы. Бұл орта оған адамгершілік және еңбекқорлықтың негізін дарытып, кейінгі ағартушылық қызметі мен тәрбиелік философиясының бастауын қалады. Балалық естеліктері мен ауыл даналығы оның шығармашылығы мен педагогикалық ісіне тұрақты әсер етті.",
+    questions:[
+      { q:"Ыбырай қай жылы дүниеге келген?", options:["1841","1851","1830","1860"], a:"1841" },
+      { q:"Ол бастапқы білімді қайдан алды?", options:["Ауыл молдасынан және отбасынан","Жоғары оқу орнынан","Шетел интернатынан","Тек үйде өзі оқып"], a:"Ауыл молдасынан және отбасынан" },
+      { q:"Балалық кезең оның болашақ ісіне не берді?", options:["Ауылдық өмір мен еңбекқорлық тәжірибесін","Тек саяхат тілегін","Тек ғылыми зерттеу қабілетін","Тек музыкаға деген қызығушылықты"], a:"Ауылдық өмір мен еңбекқорлық тәжірибесін" }
+  ]
+  },
+  {
+    id:2, range:"1853–1862",
+    title:"Алғашқы кітаптар, оқу және ағартушылық идеялар (1853–1862)",
+    text: "Осы жылдар Ыбырай үшін білімді тереңдету мен ағартушылық идеясын қалыптастыруға арналған кезең болды. Ол ұлттық дәстүр мен заманауи білім арасындағы байланысқа мән беріп, балалар мен жастарға арналған оқулықтар жазудың маңызын түсіне бастады. Алғашқы жазбалары мен аудармалары арқылы ол қарапайым халыққа түсінікті тілде білім беру қажеттігін алға тартты. Сонымен қатар, Ыбырай қоғамның әлеуметтік кемшіліктері мен балалардың оқуына кедергі жасайтын әдет-ғұрыптарды байқап, соларды түзету жолдарын іздеді. Бұл кезең оның педагогикалық көзқарастарының негізін нығайтты, әрі білім беру ісіне практикалық қадамдар жасауға итермеледі.",
+    questions:[
+      { q:"Бұл кезеңде Ыбырай неге көңіл бөлді?", options:["Ағартушылық идеялар мен оқулық жазуға","Тек мал шаруашылығына","Тек әскери іс-әрекетке","Тек сауда жасауға"], a:"Ағартушылық идеялар мен оқулық жазуға" },
+      { q:"Оның жазбалары кімге бағытталды?", options:["Балалар мен жастарға","Тек билікке","Тек шет елге","Тек кәсіпкерлерге"], a:"Балалар мен жастарға" },
+      { q:"Бұл кезең педагогикалық тұжырымдарға не әкелді?", options:["Практикалық әдістер мен оқулықтардың қажеттігін дәлелдеу","Тек спорт дамыту қажеттігін көрсету","Киноны дамыту","Тек музыкаға мән беру"], a:"Практикалық әдістер мен оқулықтардың қажеттігін дәлелдеу" }
+  ]
+  },
+  {
+    id:3, range:"1863–1873",
+    title:"Мектеп ашуға дайындық және алғашқы қадамдар (1863–1873)",
+    text: "1860-шы жылдардың аяғы мен 1870-ші жылдар Ыбырай Алтынсарин үшін нақты іс-әрекет кезеңіне айналды: ол оқыту әдістерін жетілдіріп, мектеп ашу жоспарларын жүзеге асыруға дайындалды. Осы уақытта ол жергілікті билік пен қоғамдастықпен келісіп, мектептер ашу, оқу бағдарламаларын әзірлеу, мұғалімдерді дайындау мәселелерімен белсенді айналысты. Алтынсарин балаларға арналған мәтіндер мен жаттығулар дайындап, тәжірибелік сабақтарды енгізді — оқу мен еңбекті ұштастыру, практикалық дағдыларды дамыту сияқты. Бұл жылдар оның мектеп ісін жүйелі ұйымдастырудағы шеберлігін көрсетті және оқу-ағарту ісіне нақты өзгеріс әкелді.",
+    questions:[
+      { q:"Бұл кезеңде Ыбырай не істеді негізінен?", options:["Мектеп ашуға дайындық және әдіс-тәсілдерді енгізу","Тек саяси қызметпен айналысу","Көркем шығармалар жазбау","Тек шетелге көшу"], a:"Мектеп ашуға дайындық және әдіс-тәсілдерді енгізу" },
+      { q:"Ол мектепте қандай тәсілді қолданды?", options:["Оқу мен еңбекті ұштастыруды","Тек партада отыруды","Тек теориямен шектелуді","Тек ойындарды"], a:"Оқу мен еңбекті ұштастыруды" },
+      { q:"Бұл кезеңнің маңызы неде болды?", options:["Білім беру жүйесін практикалық тұрғыдан ұйымдастыруда","Тек мерекелерді өткізу","Тек спорт жарыстарын ұйымдастыру","Тек сауда жасау"], a:"Білім беру жүйесін практикалық тұрғыдан ұйымдастыруда" }
+  ]
+  },
+  {
+    id:4, range:"1874–1880",
+    title:"Тұңғыш мектептер және оқу құралдарын жазу (1874–1880)",
+    text: "1870-ші жылдардың ортасы мен аяғында Ыбырай алғашқы зайырлы мектептерді ашып, балаларға арналған оқулықтар жазды. Оның ең танымал еңбектері — балаларға арналған әңгімелер мен оқу құралдары, олар қарапайым тілмен жазылып, ұлттық дүниетаныммен үйлесетіндей етіп жасалды. Мектептерде оқушыларға оқу ғана емес, күнделікті еңбек пен тәрбие сабақтары да енгізілді; мұғалімдерге әдістемелік көмек көрсетілді. Алтынсариннің осы тәжірибесі қазақ қоғамында білімге деген көзқарасты өзгертіп, ауылдық жерлерде білімге деген сұранысты арттырды. Оның еңбектері педагогикада практикалық үлгі болды әрі кейінгі педагогтер үшін негіз болды.",
+    questions:[
+      { q:"1874–1880 жылдары Ыбырай не жасады?", options:["Тұңғыш зайырлы мектептер ашты және оқулық жазды","Тек саяхаттары көп болды","Тек шахмат ойнады","Тек спортпен айналысты"], a:"Тұңғыш зайырлы мектептер ашты және оқулық жазды" },
+      { q:"Оның оқулықтары қандай тілде жазылды?", options:["Қарапайым және түсінікті тілде","Тек латын тілінде","Тек француз тілінде","Тек ғылыми терминдермен"], a:"Қарапайым және түсінікті тілде" },
+      { q:"Мектептерде неге ерекше мән берілді?", options:["Оқу мен күнделікті еңбекті қатар үйретуге","Тек академиялық теорияға","Тек мәдени шараларға","Тек ойын-сауыққа"], a:"Оқу мен күнделікті еңбекті қатар үйретуге" }
+  ]
+  },
+  {
+    id:5, range:"1881–1885",
+    title:"Ағарту ісін кеңейту және мұғалім даярлау (1881–1885)",
+    text: "1880-ші жылдардың басында Ыбырай Алтынсарин өзінің педагогикалық әдістерін кеңейтіп, мектептер желісін көбейтуге күш салды. Ол мұғалімдерді даярлауға ерекше көңіл бөлді: әдістемелік нұсқаулар жазып, жаңадан келген ұстаздарға тәжірибе беруді ұйымдастырды. Сонымен қатар қоғамда оқу-ағартуды насихаттау үшін әдеби және педагогикалық шығармаларын көпшілікке таратуға назар аударды. Алтынсарин мектептер мен мұғалімдер арқылы ауыл шаруашылығы мен техникалық білімнің элементтерін енгізіп, балалардың өмірге қажетті дағдыларын дамытуға үлкен мән берді. Бұл кезеңде оның ықпалы кең тарады және білім беру саласында тұрақты өзгерістер байқалды.",
+    questions:[
+      { q:"1881–1885 жылдары Ыбырай неге ерекше көңіл бөлді?", options:["Мұғалімдерді даярлауға және әдістемеге","Тек өнерге","Тек спортқа","Тек саудаға"], a:"Мұғалімдерді даярлауға және әдістемеге" },
+      { q:"Ол қандай жаңа элементтерді мектептерге енгізді?", options:["Ауыл шаруашылығы мен практикалық дағдыларды","Тек опера өнерін","Тек шетел тілін міндетті ету","Тек математиканы ғана"], a:"Ауыл шаруашылығы мен практикалық дағдыларды" },
+      { q:"Бұл кезеңнің нәтижесі неде көрінді?", options:["Білім беру саласының кеңеюі мен мұғалімдердің біліктілігінің артуы","Тек ойындар санасының артуы","Тек мерекелік шаралар","Тек экономикалық белсенділік"] , a:"Білім беру саласының кеңеюі мен мұғалімдердің біліктілігінің артуы" }
+  ]
+  },
+  {
+    id:6, range:"1886–1889",
+    title:"Қоғамдық ықпал және өмірінің соңғы жылдары (1886–1889)",
+    text: "1886 жылдан соң Ыбырай Алтынсариннің ағартушылық қызметі жалғасын тауып, ол қоғамда кеңінен танылды. Дегенмен ол қоғамдағы кедергілер мен бюрократиялық қиындықтарға да тап болды: кей жерде жаңашыл мектептерге қарсылық көрсетті. Осы тұста ол өз тәжірибесін жариялап, әртүрлі басылымдарда мақалалар жариялады; жастарды оқуға және өз тағдырларын өзгертуге шақырды. Өмірінің соңғы жылдары Ыбырай өзінің ұйымдастырған мектептерінің жемістері мен жас ұрпақтың дамуын көріп, оқу-ағарту ісінің маңызын тағы бір мәрте дәлелдеді. 1889 жылы оның өмірі аяқталса да, қалдырған мол мұрасы ұрпаққа жол көрсетуді жалғастырды.",
+    questions:[
+      { q:"1886–1889 жылдары Ыбырай қоғамда қандай іс атқарды?", options:["Ағартушылықты жалғастырып, мақалалар жазды","Тек демалысқа шықты","Тек шетелге көшті","Тек саудамен айналысты"], a:"Ағартушылықты жалғастырып, мақалалар жазды" },
+      { q:"Ол өмірінің соңында не көрді?", options:["Мектептердің жемісін және жас ұрпақтың даму мүмкіндігін","Тек материалдық байлықты","Тек саяси мансапты","Тек көңіл көтеруді"], a:"Мектептердің жемісін және жас ұрпақтың даму мүмкіндігін" },
+      { q:"Ыбырай өмірінің соңы қалай өтті?", options:["1889 жылы қайтыс болып, артында мұра қалдырды","Ол ұзақ бақытты өмір сүрді","Саяси көшеге көшті","Толығымен ұмытылды"], a:"1889 жылы қайтыс болып, артында мұра қалдырды" }
+  ]
+  },
+  {
+    id:7, range:"Мұра және бүгінгі бағасы",
+    title:"Мұрасы және қазіргі ұрпаққа әсері",
+    text: "Ыбырай Алтынсариннің қалдырған мұрасы — қазақтың оқу-ағарту дәстүрінің негізін қалаған маңызды тарихи құндылық. Оның ашқан мектептері мен жазған оқулықтары кейінгі педагогтердің жұмысында үлгі болды. Қазіргі кезде оның педагогикалық көзқарастары мен әдістері мектептердің тарихында, әдістемелік еңбектерде және мектеп бағдарламаларында зерттеледі. Алтынсариннің оқуға тарту, еңбекке баулу және ұлттық мәдениетті сақтауға деген ұстанымы бүгінгі ұрпаққа да әлі әсер етеді. Оның идеялары оқу-ағартуды халықтың рухани және практикалық даму көзі ретінде қарастыруға үндейді және болашақ ұрпаққа тәрбие мен білімнің маңызын түсіндіреді.",
+    questions:[
+      { q:"Ыбырай мұрасы негізінен неде көрінеді?", options:["Мектептер мен оқулықтарда, педагогикада","Тек өнер тарихында","Тек спорт саласында","Тек экономикалық есептерде"], a:"Мектептер мен оқулықтарда, педагогикада" },
+      { q:"Оның идеялары бүгін қандай маңызға ие?", options:["Оқу-ағартуды халықтың рухани және практикалық дамуы ретінде қарау","Тек мәдени іс-шаралар ретінде","Тек ойын-сауық ретінде","Тек технология ретінде"], a:"Оқу-ағартуды халықтың рухани және практикалық дамуы ретінде қарау" },
+      { q:"Ыбырайдың мұрасы кімдерге үлгі?", options:["Педагогтар мен тәрбиешілерге, жас ұрпаққа","Тек кәсіпкерлерге","Тек спортшыларға","Тек туристерге"], a:"Педагогтар мен тәрбиешілерге, жас ұрпаққа" }
+  ]
+  }
+];
+
+/* ========= RENDERING ========= */
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+/* shuffle helper */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* create year buttons */
+function initYears(){
+  periods.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.innerText = p.range;
+    btn.setAttribute('data-id', p.id);
+    btn.addEventListener('click', ()=> selectPeriod(p.id));
+    yearsList.appendChild(btn);
+  });
+  // Activate first by default
+  selectPeriod(periods[0].id);
+}
+
+/* select period */
+function selectPeriod(id){
+  if(activeId === id) return;
+  activeId = id;
+  // update active button styles
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.getAttribute('data-id'))===id);
+  });
+
+  const p = periods.find(x=>x.id===id);
+  if(!p) return;
+
+  // animate text change
+  panelTitle.style.opacity = 0;
+  panelDesc.classList.remove('enter');
+  setTimeout(()=>{
+    panelTitle.innerText = p.title;
+    panelRange.innerText = p.range;
+    panelDesc.innerText = p.text;
+    panelTitle.style.opacity = 1;
+    panelDesc.classList.add('enter');
+  },160);
+
+  // render quiz
+  renderQuiz(p);
+}
+
+/* render quiz for a period */
+function renderQuiz(p){
+  quizArea.innerHTML = ''; // clear
+
+  p.questions.forEach((qObj, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const qtitle = document.createElement('div');
+    qtitle.className = 'qtitle';
+    qtitle.innerText = (qi+1) + '. ' + qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'opts';
+
+    // build option objects then shuffle
+    const opts = qObj.options.map(optText => ({text:optText, correct: optText === qObj.a}));
+    shuffleArray(opts);
+
+    opts.forEach((opt, idx)=>{
+      const optBtn = document.createElement('button');
+      optBtn.className = 'opt';
+      optBtn.type = 'button';
+      optBtn.innerHTML = `<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;
+      // store correctness on element dataset for robust checking
+      optBtn.dataset.correct = opt.correct ? '1' : '0';
+      optBtn.addEventListener('click', ()=>{
+        handleAnswer(optBtn, opt.correct);
+      });
+      optsWrap.appendChild(optBtn);
+    });
+
+    card.appendChild(optsWrap);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.setAttribute('aria-live','polite');
+    card.appendChild(feedback);
+
+    quizArea.appendChild(card);
+  });
+}
+
+/* handle answer click */
+function handleAnswer(button, correct){
+  const card = button.closest('.qcard');
+  if(!card || card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    o.style.pointerEvents = 'none';
+  });
+
+  // Mark clicked
+  if(correct){
+    button.classList.add('correct');
+    showFeedback(card, 'Дұрыс — керемет!');
+  } else {
+    button.classList.add('wrong');
+    showFeedback(card, 'Қате. Дұрыс жауап төменде көрсетіледі.');
+    // reveal correct one
+    revealCorrect(card);
+  }
+
+  // small celebratory animation
+  try{
+    button.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.03)' },
+      { transform: 'scale(1)' }
+    ], { duration: 260, easing: 'ease-out' });
+  }catch(e){}
+}
+
+/* show feedback text */
+function showFeedback(card, text){
+  const fb = card.querySelector('.feedback');
+  fb.innerText = text;
+}
+
+/* reveal correct answer visually by using dataset correctness */
+function revealCorrect(card){
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    if(o.dataset.correct === '1'){
+      o.classList.add('correct');
+    } else {
+      if(!o.classList.contains('wrong')){
+        o.style.opacity = '0.9';
+      }
+    }
+  });
+}
+
+/* INIT */
+initYears();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Мұхтар Әуезов — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter:blur(6px) saturate(110%);
+  }
+  header{
+    display:flex;align-items:center;gap:18px;margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{margin:0;font-size:24px;font-weight:700;letter-spacing:0.2px;}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;min-width:220px;
+    background: linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    width:100%;padding:10px 12px;margin-bottom:10px;border-radius:10px;
+    background:transparent;border:1px solid transparent;
+    cursor:pointer;text-align:left;font-weight:600;color:var(--accent-dark);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+  }
+  .year-btn:hover{transform:translateX(6px)}
+  .year-btn.active{
+    background:linear-gradient(90deg,rgba(176,122,42,0.12),rgba(176,122,42,0.05));
+    box-shadow:0 8px 20px rgba(122,77,23,0.07);
+    border-color:rgba(122,77,23,0.08);
+  }
+
+  .panel{
+    flex:1;min-width:300px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition:transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .quiz{margin-top:18px;display:grid;gap:12px}
+  .qcard{
+    background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;
+    border:1px solid rgba(122,77,23,0.05);
+    box-shadow:0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);
+    background:transparent;font-weight:500;
+    transition:transform .12s,box-shadow .12s,background .12s;
+  }
+  .opt:hover{transform:translateX(6px)}
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;
+    border:2px solid rgba(0,0,0,0.06);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:var(--accent-dark);
+  }
+  .opt.correct{
+    background:linear-gradient(90deg,rgba(196,230,192,0.25),rgba(196,230,192,0.12));
+    border-color:rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background:linear-gradient(90deg,rgba(255,217,217,0.22),rgba(255,230,230,0.08));
+    border-color:rgba(180,30,30,0.08);
+  }
+  .feedback{margin-top:8px;font-size:13px;height:18px}
+  .meta{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+  @media(max-width:880px){.timeline{flex-direction:column}.years{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="avatar">МӘ</div>
+  <div>
+    <h1>Мұхтар Әуезов — Тұлға беті</h1>
+    <p class="lead">Кезеңдер, толық мәтін және интерактив тест — бәрі бір жерде.</p>
+  </div>
+</header>
+
+<section class="timeline">
+  <aside class="years" id="yearsList"></aside>
+
+  <main class="panel" id="panel">
+    <div class="period-title">
+      <h2 id="periodTitle">Кезең таңдаңыз</h2>
+      <div id="periodRange" style="color:#6b5a4a;font-size:13px;">1897 — 1961</div>
+    </div>
+
+    <div id="periodDesc" class="period-desc">
+      Сол жақтан кезең таңдаңыз — мәтін мен сұрақтар пайда болады.
+    </div>
+
+    <div id="quizArea" class="quiz"></div>
+
+    <div class="meta">
+      <div>Дерек: тарихи-танымдық мазмұн</div>
+      <strong style="color:var(--accent-dark)">Интерактив</strong>
+    </div>
+  </main>
+</section>
+</div>
+
+<script>
+const periods = [
+  {
+    id:1, range:"1897–1915",
+    title:"Балалық және алғашқы білім (1897–1915)",
+    text:`Мұхтар Әуезов 1897 жылы Шығыс Қазақстанда дүниеге келді. Балалық шағы ауылдық дәстүрлермен өтіп, ауыз әдебиеті мен әңгімелерге қызығушылығы осы жылдары басталды. Алғаш сауатын ауыл молдасынан ашып, табиғат пен ел өміріне қатысты алғашқы әсерлер жинақтады. Бұл кезең шығармашылығына рухани байлық пен сөз өнерін қадірлеу сезімін берді, кейінгі әдебиеттегі үлгілерге негіз қалады.`,
+    questions:[
+      { q:"Мұхтар Әуезов қай жылы туған?", options:["1897","1900","1889","1910"], a:"1897" },
+      { q:"Алғашқы білімін қайдан алды?", options:["Ауыл молдасынан","Мектептен","Жеке мұғалімнен","Интернаттан"], a:"Ауыл молдасынан" },
+      { q:"Бұл кезең оның шығармашылығына не берді?", options:["Рухани байлық және сөз өнеріне құрмет","Тек спорт","Тек музыка","Тек сурет"], a:"Рухани байлық және сөз өнеріне құрмет" }
+    ]
+  },
+  {
+    id:2, range:"1915–1925",
+    title:"Жастық және ғылымға бетбұрыс (1915–1925)",
+    text:`Әуезов Семей семинариясында оқып, орыс және әлем әдебиетімен танысты. Абай мен Шәкәрім мұраларын зерттеп, ғылымға және әдебиетке бет бұрды. Жастық жылдары оның ой-өрісі кеңейіп, әдебиеттік ізденістері қалыптасты. Бұл кезең шығармашылық қабілеттерін дамытуға, тұлға ретінде қалыптасуға маңызды болды.`,
+    questions:[
+      { q:"Әуезов қайда оқыды?", options:["Семей семинариясында","Москвада","Петерборда","Алматыда"], a:"Семей семинариясында" },
+      { q:"Қандай мұралармен танысты?", options:["Абай мен Шәкәрім","Еуропа тарихы","Тек математика","Тек география"], a:"Абай мен Шәкәрім" },
+      { q:"Бұл кезең несімен маңызды?", options:["Ғылымға бетбұрыс","Саяхат","Спорт","Музыка"], a:"Ғылымға бетбұрыс" }
+    ]
+  },
+  {
+    id:3, range:"1925–1940",
+    title:"Шығармашылық кемелдену (1925–1940)",
+    text:`Бұл кезеңде Әуезов драматургия мен прозада елеулі жетістіктерге жетті. «Еңлік-Кебек», «Қарагөз» сынды шығармалар жазылды. Қазақ әдебиеті жаңа деңгейге көтеріліп, Әуезов тұлғалық және шығармашылық тұрғыда танылды. Оның идеялары мен кейіпкерлері қазақ әдебиетін дамытты.`,
+    questions:[
+      { q:"Қай шығармалар осы кезеңде жазылды?", options:["Еңлік-Кебек, Қарагөз","Абай жолы","Қорғансыздың күні","Алпамыс"], a:"Еңлік-Кебек, Қарагөз" },
+      { q:"Бұл кезең несімен маңызды?", options:["Әдеби тұлға ретінде қалыптасуы","Саяхат","Спорт","Тек театр"], a:"Әдеби тұлға ретінде қалыптасуы" },
+      { q:"Қандай жанрда көп еңбек етті?", options:["Драматургия","Ғылым","Сурет","Музыка"], a:"Драматургия" }
+    ]
+  },
+  {
+    id:4, range:"1940–1961",
+    title:"«Абай жолы» және әлемдік танымалдық (1940–1961)",
+    text:`Әуезовтің басты шығармасы «Абай жолы» қазақ әдебиетін әлемге танытқан эпопея болды. Ол Абай өмірін, қазақ қоғамын терең бейнелеп, шығармашылық биіктігімен ерекшеленді. Осы кезеңде Әуезов әдебиет пен мәдениеттің дамуына үлес қосты, әрі әлемдік деңгейде танылды.`,
+    questions:[
+      { q:"Әуезовтің басты эпопеясы?", options:["Абай жолы","Қараш-қараш","Қарагөз","Еңлік-Кебек"], a:"Абай жолы" },
+      { q:"Абай жолы нені суреттейді?", options:["Қазақ қоғамын","Ғарышты","Еуропа тарихын","Медицина"], a:"Қазақ қоғамын" },
+      { q:"Бұл кезең несімен маңызды?", options:["Әлемдік танымалдық","Тек саяхат","Тек музыка","Тек театр"], a:"Әлемдік танымалдық" }
+    ]
+  }
+];
+
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+function init(){
+  periods.forEach(p=>{
+    const btn=document.createElement('button');
+    btn.className='year-btn';
+    btn.innerText=p.range;
+    btn.dataset.id=p.id;
+    btn.onclick=()=>selectPeriod(p.id);
+    yearsList.appendChild(btn);
+  });
+  selectPeriod(periods[0].id);
+}
+
+function selectPeriod(id){
+  if(activeId===id) return;
+  activeId=id;
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===id));
+  const p = periods.find(x=>x.id===id);
+  panelTitle.innerText=p.title;
+  panelRange.innerText=p.range;
+  panelDesc.innerText=p.text;
+  renderQuiz(p);
+}
+
+function renderQuiz(p){
+  quizArea.innerHTML="";
+  p.questions.forEach((qObj,qi)=>{
+    const card=document.createElement('div'); card.className='qcard';
+    const qtitle=document.createElement('div'); qtitle.className='qtitle';
+    qtitle.innerText=(qi+1)+". "+qObj.q; card.appendChild(qtitle);
+    const optsWrap=document.createElement('div'); optsWrap.className='opts';
+    const opts=qObj.options.map(o=>({text:o,correct:o===qObj.a}));
+    shuffle(opts);
+    opts.forEach((o,idx)=>{
+      const btn=document.createElement('button'); btn.className='opt';
+      btn.innerHTML=`<span class="dot">${String.fromCharCode(65+idx)}</span><span>${o.text}</span>`;
+      btn.dataset.correct=o.correct?"1":"0"; btn.onclick=()=>handleAnswer(btn);
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+    const fb=document.createElement('div'); fb.className='feedback'; card.appendChild(fb);
+    quizArea.appendChild(card);
+  });
+}
+
+function handleAnswer(btn){
+  const card=btn.closest('.qcard'); if(card.dataset.done) return; card.dataset.done="1";
+  const correct=btn.dataset.correct==="1"; const fb=card.querySelector('.feedback');
+  const all=card.querySelectorAll('.opt'); all.forEach(o=>o.style.pointerEvents="none");
+  if(correct){ btn.classList.add('correct'); fb.innerText="Дұрыс!"; }
+  else{ btn.classList.add('wrong'); fb.innerText="Қате. Дұрыс жауап белгіленді."; all.forEach(o=>{if(o.dataset.correct==="1") o.classList.add('correct');});}
+}
+
+init();
+</script>
+</body>
+</html>

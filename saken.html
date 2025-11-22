@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Сәкен Сейфуллин — Тұлға беті (Интерактив)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@0;1&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== BASIC & THEME ========== */
+  :root{
+    --bg1: #f7efe6;
+    --accent: #b07a2a;
+    --accent-dark: #7a4d17;
+    --card: rgba(255,255,255,0.7);
+    --glass: rgba(255,255,255,0.55);
+    --muted: #6b5a4a;
+    --shadow: 0 10px 30px rgba(11,8,6,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "PT Serif", "Georgia", serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #fff8f0 0%, rgba(240,232,220,0.6) 20%, transparent 40%),
+                radial-gradient(1000px 400px at 90% 90%, rgba(234,224,209,0.5), transparent 30%),
+                var(--bg1);
+    color:#2d2318;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container{
+    width:100%;
+    max-width:1100px;
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:12px;
+    background: linear-gradient(135deg,#ffeccf,#f5e6d9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.08);
+    font-weight:800;color:var(--accent-dark);
+    font-size:28px;
+  }
+  h1{
+    margin:0;font-size:24px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* ========== TIMELINE ========== */
+  .timeline{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .years{
+    width:260px;
+    min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+    height:fit-content;
+  }
+  .year-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:10px 12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .year-btn:hover{ transform:translateX(6px) }
+  .year-btn.active{
+    background:linear-gradient(90deg, rgba(176,122,42,0.12), rgba(176,122,42,0.05));
+    box-shadow: 0 8px 20px rgba(122,77,23,0.07);
+    border-color: rgba(122,77,23,0.08);
+  }
+
+  /* ========== CONTENT PANEL ========== */
+  .panel{
+    flex:1;
+    min-width:300px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,77,23,0.06);
+  }
+  .panel .period-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px;
+  }
+  .period-title h2{margin:0;font-size:20px}
+  .period-desc{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+    padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);
+    color:#3b2f24;line-height:1.55;
+    transition: transform .3s cubic-bezier(.2,.9,.2,1), opacity .3s;
+  }
+  .period-desc.enter{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .period-desc.leave{
+    transform: translateY(8px);
+    opacity:0;
+  }
+
+  /* ========== TEST CARDS ========== */
+  .quiz{
+    margin-top:18px;
+    display:grid;
+    gap:12px;
+  }
+  .qcard{
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,240,0.95));
+    padding:12px;border-radius:12px;border:1px solid rgba(122,77,23,0.05);
+    box-shadow: 0 6px 18px rgba(11,8,6,0.06);
+  }
+  .qtitle{font-weight:600;margin-bottom:8px;color:var(--accent-dark)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s, box-shadow .12s, background .12s;
+    background:transparent;font-weight:500;
+  }
+  .opt:hover{ transform: translateX(6px) }
+  .opt .dot{
+    min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-dark);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  }
+  .opt.correct{
+    background: linear-gradient(90deg, rgba(196,230,192,0.25), rgba(196,230,192,0.12));
+    border-color: rgba(24,120,64,0.12);
+  }
+  .opt.wrong{
+    background: linear-gradient(90deg, rgba(255,217,217,0.22), rgba(255,230,230,0.08));
+    border-color: rgba(180,30,30,0.08);
+    opacity:0.95;
+  }
+  .feedback{
+    margin-top:8px;font-size:13px;height:18px;transition:opacity .14s;
+  }
+
+  /* ========== FOOTER / META ========== */
+  .meta{
+    margin-top:18px;color:var(--muted);font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .timeline{flex-direction:column}
+    .years{width:100%}
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="avatar">СС</div>
+      <div>
+        <h1>Сәкен Сейфуллин — Тұлға беті</h1>
+        <p class="lead">Өмір кезеңдері, толық мәтіндер және әр кезеңге 3 сұрақ — интерактив, дизайн өзгеріссіз.</p>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <aside class="years" id="yearsList" aria-label="Жылдар тізімі">
+        <!-- Buttons will be rendered here -->
+      </aside>
+
+      <main class="panel" id="panel" aria-live="polite">
+        <div class="period-title">
+          <h2 id="periodTitle">Таңдаңыз бір кезең</h2>
+          <div style="color:var(--muted);font-size:13px" id="periodRange">1894 — 1938</div>
+        </div>
+
+        <div id="periodDesc" class="period-desc">
+          Оң жақтағы бөліктен кезеңді таңдаңыз. Әр кезеңде толық мәтін мен үш сұрақ бар.
+        </div>
+
+        <div id="quizArea" class="quiz" aria-live="polite"></div>
+
+        <div class="meta">
+          <div>Дереккөз: тарихи-шолу мақсатында дайындалған мазмұн</div>
+          <div style="font-weight:600;color:var(--accent-dark)">Интерактив</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+<script>
+/* ========= DATA: ПЕРИОДТАР, МӘТІН, СҰРАҚТАР ========= */
+const periods = [
+  {
+    id:1, range:"1894–1906",
+    title:"Балалық пен алғашқы оқуы (1894–1906)",
+    text: "Сәкен Сейфуллин 1894 жылы туған ауылдық ортада өсті. Балалық шағы отбасылық әдет-ғұрып пен халықтық тәрбиемен сипатталды; кішкентайынан өлең мен әңгімелерге қызыға бастады. Ол ауыл мектебінде бастапқы білім алып, ауылдың тұрмыс-салттары, эпикалық жырлары мен ауыз әдебиеті арқылы дүниетаным қалыптастырды. Бұл жылдары оның жаратылысы байыпты, зерделі және өзгеріске бейім болды: ауылдың ауыртпалығы мен халықтың мұң-мұқтажы оның санасына терең әсер етті. Осы бастапқы әсерлер Сәкеннің кейінгі қоғамдық және әдеби ұстанымдарының негізін қалады.",
+    questions:[
+      { q:"Сәкен қай жылы туған?", options:["1894","1884","1904","1914"], a:"1894" },
+      { q:"Балалық орта қандай болды?", options:["Ауылдық және дәстүрлі","Қалалық және өнерлі","Теңіз жағасындағы","Шетелдік интернат"], a:"Ауылдық және дәстүрлі" },
+      { q:"Ол неге ерте қызыға бастады?", options:["Өлең мен ауыз әдебиетке","Футболға","Компьютерге","Аспаздыққа"], a:"Өлең мен ауыз әдебиетке" }
+  ]
+  },
+  {
+    id:2, range:"1906–1914",
+    title:"Жастық шақ және ағартушылыққа бет бұру (1906–1914)",
+    text: "Осы кезеңде Сәкен білім мен ағартушылыққа қызықтығы арта түсті. Ол әдебиет пен қоғам мәселелеріне белсенді араласып, мектептердегі оқу мен халықты сауаттандыру ісіне көңіл бөлді. Сол жылдары ол қазақ зиялыларымен танысып, заманауи ойлардың ықпалында қалып, халықтың қоғамдық-мәдени мәселелерін ашық көтеруді бастап кетті. Оның жастық жылдарындағы осы ынта мен жігер кейінгі ұйымдастырушылық және әдеби қызметтерінің маңызды бастауы болды. Сәкен үшін білім — ұлтты жаңартудың негізі еді.",
+    questions:[
+      { q:"Бұл кезеңде неге көп көңіл бөлінді?", options:["Ағартушылық пен сауат ашу ісіне","Көлік жасауға","Жай ғана саяхатқа","Теледидар хоббиіне"], a:"Ағартушылық пен сауат ашу ісіне" },
+      { q:"Сәкен кімдермен танысты?", options:["Қазақ зиялыларымен","Тек шетелдік актерлермен","Тек спортшылармен","Тек аспаздармен"], a:"Қазақ зиялыларымен" },
+      { q:"Оның ойынша білім не үшін маңызды болды?", options:["Ұлтты жаңарту үшін","Тек жеке байлық үшін","Тек ойын-сауық үшін","Тек сән үшін"], a:"Ұлтты жаңарту үшін" }
+  ]
+  },
+  {
+    id:3, range:"1914–1918",
+    title:"Ұлт зиялылығы және әдебиет жандану кезеңі (1914–1918)",
+    text: "Бірінші дүниежүзілік соғыс және одан кейінгі саяси өзгерістер кезеңінде Сәкен белсенді қоғамдық қызметке кірісті. Ол поэзия мен прозада халықтың мұң-мұқтажын, ел тағдырын көтеріп жазды; өзінің азаматтық ұстанымымен көзге түсті. Бұл жылдары Сәкеннің шығармашылығы ұлттық сана мен тәуелсіздік мәселелерін қозғап, жастар мен оқырмандар арасында кең таралды. Қазақ әдебиетінде оның жаңашыл үнінің пайда болуы әдебиеттің әлеуметтік рөлін нығайтты және қоғамдық пікір қалыптастыруға ықпал етті.",
+    questions:[
+      { q:"1914–1918 жылдары Сәкен не істеді?", options:["Әдеби және қоғамдық қызметпен белсенді айналысты","Тек теңізге сәфәр жасады","Тек фермада жұмыс істеді","Тек музыка жазды"], a:"Әдеби және қоғамдық қызметпен белсенді айналысты" },
+      { q:"Оның шығармалары неден айналды?", options:["Ұлттық сана мен ел тағдырынан","Тек табиғатты суреттеуден","Тек спорт туралы","Тек аспаздық рецептерден"], a:"Ұлттық сана мен ел тағдырынан" },
+      { q:"Бұл кезең әдебиетке не әкелді?", options:["Әлеуметтік-азаматтық үннің күшеюін","Тек мерекелік көңіл-күйді","Тек ойын-сауықты","Тек туризмді"], a:"Әлеуметтік-азаматтық үннің күшеюін" }
+  ]
+  },
+  {
+    id:4, range:"1918–1924",
+    title:"Саяси белсенділік және шығармашылық шың (1918–1924)",
+    text: "Революциялық өзгерістер кезінде Сәкен қоғамдық-саяси өмірге белсенді араласып, жаңа қоғам құру идеялары туралы ой өрбітті. Ол ұйымдық жұмыстарға қатысып, әдебиет пен театр арқылы халықты ағартуға күш салды. Сонымен қатар, Сәкен жазушылықпен бірге журналистік қызметпен айналысып, қоғамдағы маңызды мәселелерді жариялады. Осы жылдар шығармашылық тұрғыдан да жемісті болды: ол пьесалар, өлеңдер мен очерктер жазып, заманауи қазақ драматургиясы мен поэзиясының дамуына елеулі үлес қосты.",
+    questions:[
+      { q:"1918–1924 жылдары Сәкен қай салада белсенді болды?", options:["Саяси және мәдени салада","Тек спорт саласында","Тек коммерцияда","Тек техникада"], a:"Саяси және мәдени салада" },
+      { q:"Ол қандай шығармашылық бағыттарды дамытты?", options:["Театр, поэзия және журналистика","Тек музыкада","Тек кескіндемеде","Тек киномөнерде"], a:"Театр, поэзия және журналистика" },
+      { q:"Сәкен қоғамдық жұмыс арқылы неге ұмтылды?", options:["Халықты ағартуға және мәдениетті дамытуға","Тек бай болуға","Тек сыртқа көшуге","Тек демалуға"], a:"Халықты ағартуға және мәдениетті дамытуға" }
+  ]
+  },
+  {
+    id:5, range:"1924–1929",
+    title:"Ұйымдастырушылық қызмет және әдеби мұра (1924–1929)",
+    text: "Бұл жылдары Сәкен мәдени және әдеби ұйымдарда жұмыс істеді, жас таланттарды қолдап, баспалар мен театрларды дамытуға атсалысты. Ол халық арасында оқу-ағарту жұмыстарын ұйымдастырып, тіл мен әдебиеттің дамуына ерекше көңіл бөлді. Сонымен бірге ол шығармашылықта тәжірибе жасап, прозада және драматургияда жаңа тәсілдерді ендірді. Бұл кезең оның ұйымдастырушылық қабілетінің, сонымен бірге әдеби ойының кеңеюіне және келер ұрпаққа әсер етуге мүмкіндік берді.",
+    questions:[
+      { q:"Бұл кезеңде Сәкен қандай қызметпен айналысты?", options:["Мәдени ұйымдарда және ағартушылықта","Тек ауыл шаруашылығында","Тек теңіз флотында","Тек медицинада"], a:"Мәдени ұйымдарда және ағартушылықта" },
+      { q:"Ол неге ерекше көңіл бөлді?", options:["Тіл мен әдебиетті дамытуға","Тек сауданы көбейтуге","Тек спортты қаржыландыруға","Тек жылжымайтын мүлікке"], a:"Тіл мен әдебиетті дамытуға" },
+      { q:"Бұл кезеңнің нәтижесі неде көрінді?", options:["Жаңа ұрпақты тәрбиелеу және мәдениет кеңеюінде","Тек сәннің дамуында","Тек ойындардың өсуінде","Тек технологиялық жаңалықтарда"], a:"Жаңа ұрпақты тәрбиелеу және мәдениет кеңеюінде" }
+  ]
+  },
+  {
+    id:6, range:"1930–1934",
+    title:"Қиындықтар мен қысым кезеңі (1930–1934)",
+    text: "Кеңес дәуіріндегі идеологиялық өзгерістер мен саяси шиеленістер Сәкеннің шығармашылығы мен қоғамдық қызметіне әсер етті. Қоғамдағы жаңаша бағыттармен кей тұстарда келіспеушіліктер болғандықтан, оның кей ойлары цензура мен шектеуге ұшырады. Дегенмен, ол рухани және әдеби ұстанымдарын сақтай отырып, халықтың өмірі мен проблемаларын шығармаларында көтеруді жалғастырды. Бұл қиын кезең оның қайраткерлік және рухани төзімділігін көрсетті, әрі болашақ зерттеулерге тың материалдар қалдырды.",
+    questions:[
+      { q:"1930–1934 жылдары қандай жағдайлар болды?", options:["Идеологиялық өзгерістер мен қысымдар","Тек экономикалық өрлеу","Бәрі тыныш және өзгеріссіз","Тек спорт жарыстары көп болды"], a:"Идеологиялық өзгерістер мен қысымдар" },
+      { q:"Сәкен қалай әрекет етті қысымдарға қарамастан?", options:["Шығармашылық пен қоғамдық ойды сақтап жазуды жалғастырды","Шет елге қашты","Барлығынан бас тартты","Киноға түсуді бастады"], a:"Шығармашылық пен қоғамдық ойды сақтап жазуды жалғастырды" },
+      { q:"Бұл кезеңнің маңызы неде?", options:["Рухани төзімділік пен әдеби мұра қалдыруда","Тек өнер шектеулерінде","Тек экономикада","Тек ауа райында"], a:"Рухани төзімділік пен әдеби мұра қалдыруда" }
+  ]
+  },
+  {
+    id:7, range:"1934–1938",
+    title:"Соңғы жылдар және тарихи бағалау (1934–1938)",
+    text: "Сәкеннің өмірінің соңғы жылдары тарихи қиындықтармен белгіленді. Ол әдебиетті, тіл мен ұлттық мәдениетті дәріптеу бағытындағы идеяларын сақтауға тырысты. Осы жылдары қоғамдағы саяси шиеленістер күшейіп, бірнеше қайраткерлер үшін ауыр кезеңдер орын алды. Дегенмен, Сәкеннің шығармашылығы кейінгі ұрпаққа маңызды бағыт беріп, оның идеялары мен еңбегі зерттеліп, бағаланды. Қазіргі кезде оның поэзиясы мен прозасы қазақ мәдениетінің байлығына қосылған құнды мұра ретінде қарастырылады.",
+    questions:[
+      { q:"Сәкеннің соңғы жылдары қандай сипатта өтті?", options:["Қиындықтар мен тарихи сынақтар кездесті","Толығымен бақытты демалыс болды","Тек саяхаттармен өтті","Тек спорттық жеңістермен есте қалды"], a:"Қиындықтар мен тарихи сынақтар кездесті" },
+      { q:"Оның шығармашылығы қазіргі уақытта қалай бағаланады?", options:["Ұлттық мәдениеттің маңызды мұрасы ретінде","Мүлде еленбейді","Тек шетелде ғана танымал","Тек ойын-сауық элементі ретінде"], a:"Ұлттық мәдениеттің маңызды мұрасы ретінде" },
+      { q:"Сәкеннің ең басты мұрасы неде көрінеді?", options:["Халықты тәрбиелеудегі, тіл мен әдебиетті дамытудағы еңбекте","Тек экономикалық реформаларда","Тек спорт саласында","Тек гастрономияда"], a:"Халықты тәрбиелеудегі, тіл мен әдебиетті дамытудағы еңбекте" }
+  ]
+  },
+  {
+    id:8, range:"Мұра және болашаққа әсері",
+    title:"Мұрасы және қазіргі ұрпаққа үлгісі",
+    text: "Сәкен Сейфуллиннің мұрасы — қазақ әдебиеті мен ұлттық санаға еткен елеулі үлес. Оның поэзиясы мен прозасы халықтың арман-мұратын, ұлттық рухын жырлап, жастарды білімге, қоғамға жауапкершілікпен қарауға шақырады. Сәкеннің ағартушылық көзқарасы, ұйымдастырушылық еңбегі және әдеби идеялары бүгінгі күнде зерттеліп, мектептер мен университеттерде оқытылады. Бұл мұра болашақ ұрпақты тәрбиелеуде, тіл мен мәдениетті сақтауда және ұлттық санаға бағыт беруінде маңызды рөль ойнайды.",
+    questions:[
+      { q:"Сәкеннің мұрасы нені қамтиды?", options:["Әдеби ұғыныстар, ағартушылық пен ұлттық сана","Тек спорттық лицензияларды","Тек гастрономиялық рецепттерді","Тек ойын-сауық шоу-бағдарламаларды"], a:"Әдеби ұғыныстар, ағартушылық пен ұлттық сана" },
+      { q:"Оның еңбектері қайда қарастырылады?", options:["Мектептерде, университеттерде және ғылыми зерттеулерде","Тек телеарнада","Тек ойын алаңдарында","Тек жеке коллекцияларда"], a:"Мектептерде, университеттерде және ғылыми зерттеулерде" },
+      { q:"Сәкеннің идеялары қандай мақсатқа қызмет етеді?", options:["Ұрпақты тәрбиелеу және ұлттық мәдениетті сақтау","Тек арнайы кәсіптерді ілгерілету","Тек саяхат бағыттарын ұсыну","Тек сән индустриясын дамыту"], a:"Ұрпақты тәрбиелеу және ұлттық мәдениетті сақтау" }
+  ]
+    },
+];
+
+/* ========= RENDERING ========= */
+const yearsList = document.getElementById('yearsList');
+const panelTitle = document.getElementById('periodTitle');
+const panelRange = document.getElementById('periodRange');
+const panelDesc = document.getElementById('periodDesc');
+const quizArea = document.getElementById('quizArea');
+
+let activeId = null;
+
+/* shuffle helper */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* create year buttons */
+function initYears(){
+  periods.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.innerText = p.range;
+    btn.setAttribute('data-id', p.id);
+    btn.addEventListener('click', ()=> selectPeriod(p.id));
+    yearsList.appendChild(btn);
+  });
+  // Activate first by default
+  selectPeriod(periods[0].id);
+}
+
+/* select period */
+function selectPeriod(id){
+  if(activeId === id) return;
+  activeId = id;
+  // update active button styles
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.getAttribute('data-id'))===id);
+  });
+
+  const p = periods.find(x=>x.id===id);
+  if(!p) return;
+
+  // animate text change
+  panelTitle.style.opacity = 0;
+  panelDesc.classList.remove('enter');
+  setTimeout(()=>{
+    panelTitle.innerText = p.title;
+    panelRange.innerText = p.range;
+    panelDesc.innerText = p.text;
+    panelTitle.style.opacity = 1;
+    panelDesc.classList.add('enter');
+  },160);
+
+  // render quiz
+  renderQuiz(p);
+}
+
+/* render quiz for a period */
+function renderQuiz(p){
+  quizArea.innerHTML = ''; // clear
+
+  p.questions.forEach((qObj, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const qtitle = document.createElement('div');
+    qtitle.className = 'qtitle';
+    qtitle.innerText = (qi+1) + '. ' + qObj.q;
+    card.appendChild(qtitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'opts';
+
+    // build option objects then shuffle
+    const opts = qObj.options.map(optText => ({text:optText, correct: optText === qObj.a}));
+    shuffleArray(opts);
+
+    opts.forEach((opt, idx)=>{
+      const optBtn = document.createElement('button');
+      optBtn.className = 'opt';
+      optBtn.type = 'button';
+      optBtn.innerHTML = `<span class="dot">${String.fromCharCode(65+idx)}</span><span>${opt.text}</span>`;
+      // store correctness on element dataset for robust checking
+      optBtn.dataset.correct = opt.correct ? '1' : '0';
+      optBtn.addEventListener('click', ()=>{
+        handleAnswer(optBtn, opt.correct, qtitle);
+      });
+      optsWrap.appendChild(optBtn);
+    });
+
+    card.appendChild(optsWrap);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.setAttribute('aria-live','polite');
+    card.appendChild(feedback);
+
+    quizArea.appendChild(card);
+  });
+}
+
+/* handle answer click */
+function handleAnswer(button, correct, qtitle){
+  const card = button.closest('.qcard');
+  if(!card || card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    o.style.pointerEvents = 'none';
+  });
+
+  // Mark clicked
+  if(correct){
+    button.classList.add('correct');
+    showFeedback(card, 'Дұрыс жауап — керемет!');
+  } else {
+    button.classList.add('wrong');
+    showFeedback(card, 'Қате. Дұрыс жауап төменде көрсетіледі.');
+    // reveal correct one
+    revealCorrect(card);
+  }
+
+  // small celebratory animation
+  try{
+    button.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.03)' },
+      { transform: 'scale(1)' }
+    ], { duration: 260, easing: 'ease-out' });
+  }catch(e){}
+}
+
+/* show feedback text */
+function showFeedback(card, text){
+  const fb = card.querySelector('.feedback');
+  fb.innerText = text;
+}
+
+/* reveal correct answer visually by using dataset correctness */
+function revealCorrect(card){
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    if(o.dataset.correct === '1'){
+      o.classList.add('correct');
+    } else {
+      if(!o.classList.contains('wrong')){
+        o.style.opacity = '0.9';
+      }
+    }
+  });
+}
+
+/* INIT */
+initYears();
+
+</script>
+</body>
+</html>
