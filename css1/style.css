@@ -1,0 +1,396 @@
+body {
+    margin: 0;
+    font-family: 'PT Serif', 'Georgia', serif;
+    background-image: url("../images/paper3.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    color: #2b1b12;
+    line-height: 1.6;
+}
+
+
+/* Басты бөлім */
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: none;
+    color: #2b1b12;
+}
+
+/* Тақырып */
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Іздеу */
+.hero input {
+    width: 60%;
+    max-width: 500px;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 14px;
+    border: 2px solid #8a6d3b;
+    margin-top: 25px;
+    outline: none;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.9);
+    font-family: 'PT Serif', 'Georgia', serif;
+}
+
+.hero input:focus {
+    box-shadow: 0 0 10px #8a6d3b;
+    border-color: #6b4f1f;
+}
+
+/* Тұлғалар карталары */
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 300px;
+    background: transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Сурет контейнері */
+.card-image-container {
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.5s ease;
+}
+
+/* Сурет үстіндегі мәтін үшін оверлей */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+        rgba(43, 27, 18, 0.9) 0%, 
+        rgba(43, 27, 18, 0.7) 50%, 
+        rgba(43, 27, 18, 0.4) 80%, 
+        transparent 100%);
+    color: #f8f3e6;
+    padding: 25px 20px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    letter-spacing: 0.5px;
+}
+
+.card-desc {
+    font-size: 15px;
+    margin: 0;
+    font-style: italic;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+/* Тінтуір апарғанда "шуақ шашуы" */
+.card:hover {
+    box-shadow: 0 8px 25px rgba(139, 107, 59, 0.4);
+    transform: translateY(-8px);
+}
+
+.card:hover .card-image {
+    transform: scale(1.08);
+}
+
+.card:hover .card-overlay {
+    background: linear-gradient(to top, 
+        rgba(43, 27, 18, 0.95) 0%, 
+        rgba(43, 27, 18, 0.8) 60%, 
+        rgba(43, 27, 18, 0.5) 85%, 
+        transparent 100%);
+    padding-bottom: 25px;
+}
+
+/* ЖАҢА: Белсенді ховер эффектісі */
+.active-hover {
+    transform: scale(1.05) !important;
+    box-shadow: 
+        0 0 25px rgba(212, 175, 55, 0.8),
+        0 0 50px rgba(139, 107, 59, 0.4) !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    border: 2px solid rgba(212, 175, 55, 0.6) !important;
+    z-index: 20 !important;
+}
+
+/* ЖАҢА: Іздеу кезіндегі жылтырау эффектісі */
+.highlight {
+    animation: goldenGlow 1.5s ease-in-out infinite alternate;
+    border: 2px solid #d4af37 !important;
+    position: relative;
+}
+
+@keyframes goldenGlow {
+    0% {
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.9),
+                   0 0 45px rgba(212, 175, 55, 0.4);
+    }
+}
+
+/* АСТЫНДАҒЫ СӨЗ БӨЛІГІ - ӘДЕМІЛЕНДІ */
+#aaa {
+    margin: 60px auto 40px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.92);
+    border-left: 6px solid #d4af37;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(139, 107, 59, 0.15);
+    text-align: center;
+    max-width: 800px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 107, 59, 0.2);
+}
+#bb{
+    font-size: 28px;
+    font-weight: 700;
+    color: #795209;
+    font-style: italic;
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    line-height: 1.4;
+}
+
+/* ІЗДЕУ ЖОЛАҒЫ - ӘДЕМІЛЕНДІ */
+.hero input {
+    width: 60%;
+    max-width: 500px;
+    padding: 16px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: 2px solid #8a6d3b;
+    margin-top: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    font-family: 'PT Serif', 'Georgia', serif;
+    color: #2b1b12;
+    box-shadow: 0 4px 15px rgba(139, 107, 59, 0.1);
+}
+
+.hero input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.hero input::placeholder {
+    color: #8a6d3b;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* ЖАҢА: Іздеу нәтижелері жоқ хабарлауы */
+#noResultsMessage {
+    text-align: center;
+    padding: 30px;
+    margin: 30px auto;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 243, 230, 0.95) 100%);
+    border-radius: 15px;
+    max-width: 600px;
+    border-left: 5px solid #8a6d3b;
+    box-shadow: 0 8px 25px rgba(139, 107, 59, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 107, 59, 0.2);
+}
+
+#noResultsMessage p {
+    font-size: 20px;
+    color: #2b1b12;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+#noResultsMessage button {
+    background: linear-gradient(135deg, #8a6d3b 0%, #6b4f1f 100%);
+    color: #f8f3e6;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-family: 'PT Serif', 'Georgia', serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 107, 59, 0.3);
+    letter-spacing: 0.5px;
+}
+
+#noResultsMessage button:hover {
+    background: linear-gradient(135deg, #6b4f1f 0%, #5a431a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 107, 59, 0.4);
+}
+
+#noResultsMessage button:active {
+    transform: translateY(0);
+}
+
+/* ЖАҢА: Іздеу нәтижелері көрсетілгенде */
+.search-results-info {
+    text-align: center;
+    padding: 15px;
+    margin: 20px auto;
+    background: rgba(139, 107, 59, 0.1);
+    border-radius: 10px;
+    max-width: 500px;
+    border-left: 4px solid #8a6d3b;
+    font-style: italic;
+    color: #2b1b12;
+}
+
+/* ЖАҢА: Табылған карточкалар санын көрсету */
+.results-count {
+    font-weight: 700;
+    color: #8a6d3b;
+}
+
+/* ЖАҢА: Карточка ақпарат tooltip */
+.card-tooltip {
+    position: absolute;
+    background: rgba(43, 27, 18, 0.95);
+    color: #f8f3e6;
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 300px;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border: 1px solid #8a6d3b;
+    backdrop-filter: blur(5px);
+}
+
+.card-tooltip h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #d4af37;
+}
+
+.card-tooltip p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Әрбір тұлғаға арналған суреттердің ID-лері */
+#abai-image {
+    background-image: url("../images/1abai.png");
+}
+
+#ahmet-image {
+    background-image: url("../images/1ahmet.jfif");
+}
+
+#alikhan-image {
+    background-image: url("../images/1alihan.jfif");
+}
+
+#mirzhakyp-image {
+    background-image: url("../images/1myrzhakyp.jfif");
+}
+
+#tynyshbaev-image {
+    background-image: url("../images/1muhamedzhan.jfif");
+}
+
+#shakarim-image {
+    background-image: url("../images/1shakarim.jfif");
+}
+
+#auezov-image {
+    background-image: url("../images/1muhtar.jfif");
+}
+
+#saken-image {
+    background-image: url("../images/1saken.jfif");
+}
+
+#iliyas-image {
+    background-image: url("../images/1iliyas.jfif");
+}
+
+#ybyrai-image {
+    background-image: url("../images/1ybyrai.jfif");
+}
+
+/* Кишкентай экрандар үшін бейімдеу */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .card-image-container {
+        height: 300px;
+    }
+    
+    .cards {
+        gap: 20px;
+        padding: 20px 15px;
+    }
+    
+    #bb {
+        font-size: 22px;
+    }
+    
+    /* ЖАҢА: Мобильдік үшін tooltip бейімдеу */
+    .card-tooltip {
+        max-width: 250px;
+        font-size: 12px;
+    }
+}
